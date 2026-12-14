@@ -98,12 +98,5 @@ No public production URL or deployment is claimed in this repository preparation
 
 Runtime files and assets remain in their existing locations. Historical design documents, competition preparation, test reports and development notes are retained in `docs/reference/`.
 
-## Before public submission
-
-- Confirm the original sources and redistribution terms for the art packs, character portraits and three fonts listed as unverified in the credits guide.
-- Confirm the source and ownership of the WONDERBYTE favicon.
-- Decide whether MOONBYTE wants to publish a software licence for its own code and original materials. No project-wide licence has been applied.
-- Deploy through the team's Vercel account, then add and test the real production URL.
-- Complete a fresh playthrough and test the production build on the competition device and browser.
 
 WONDERBYTE is a completed creative project by MOONBYTE. This repository provides the project files and the information currently available about how to run, understand and credit it.
