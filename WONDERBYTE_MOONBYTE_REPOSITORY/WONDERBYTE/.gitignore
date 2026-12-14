@@ -1,0 +1,20 @@
+# Local operating-system metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local editor / temporary files
+*.swp
+*.swo
+*~
+
+# Local Vercel project state
+.vercel/
+
+# Logs
+*.log
+
+# Environment files and secrets (keep shareable examples)
+.env
+.env.*
+!.env.example

@@ -1,0 +1,11 @@
+WONDERBYTE — SHARE & TEAM PREVIEW UPDATE
+
+Share the build is configured for the team's Vercel hosting workflow:
+- The publish-first panel links directly to Vercel New Project.
+- It explains GitHub import, the correct project root, and the static-site build settings.
+- It includes the Vercel CLI alternative (`npx vercel`, then `npx vercel --prod`).
+- It no longer directs the team to Netlify Drop.
+- On a deployed public HTTP(S) URL, the share panel copies the current live URL and a short Game Jam invitation.
+- On local file/localhost previews, sharing remains disabled so a machine-only path is never presented as a public link.
+
+The panel does not deploy on the user's behalf. A deployment must be completed in the team's Vercel account before the production URL can be copied and shared.

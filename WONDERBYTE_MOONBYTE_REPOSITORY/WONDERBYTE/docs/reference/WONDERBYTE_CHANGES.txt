@@ -1,0 +1,11 @@
+WONDERBYTE - The Null Signal : change report
+=============================================
+NEW FILES:  wonderbyte-audio.js (synthesised music + SFX, volume panel), wonderbyte.css (new UI layer)
+REWRITTEN:  game-expansion.js (save store, chapters 1-3, gate dialogue, Archives, intro, ending)
+PATCHED:    game.js (gate routing, fixed NPCs, Glow Rush pattern mechanic, results), index.html (branding, scripts)
+UNTOUCHED:  style.css, neon-misfits-fonts.css, every asset path.
+
+VERIFIED in headless Chromium (1440x900, fresh profile): full playthrough Game 1 -> 4 -> ending, locked-gate bypass
+attempts, reload persistence, Archives open/close, 0 console errors, 0 failed requests.
+NOT VERIFIED: real audio output (no sound device), mobile/touch, other browsers, fullscreen.
+LICENSES: audio is synthesised (no files). PF Pixelscript Pro has no license file in the project - confirm terms before publishing.

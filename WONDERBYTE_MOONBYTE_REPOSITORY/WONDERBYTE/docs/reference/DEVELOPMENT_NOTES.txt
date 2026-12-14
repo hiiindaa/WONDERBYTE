@@ -1,0 +1,34 @@
+NEON MISFITS — EXPANDED DEVELOPMENT BUILD
+===========================================
+
+This build continues from the expanded NEON MISFITS implementation.
+The latest uploaded merged-update archive was used as the authoritative
+asset source; the expanded HTML/CSS/JavaScript systems were retained.
+
+Included:
+- Original Welcome Lobby, 15-character roster, City exploration and Glow Rush.
+- Original Gate 01 character-led Glow Rush briefing, including the .briefing-exit animation.
+- Shared portrait-led tutorials for Rooftop Rumble, Neon Delivery and Dreamwave.
+- Three additional mini-games in game-expansion.js.
+- Shared local progress, best scores, badges, badge collection and final celebration.
+- Latest uploaded asset folders and character PNGs.
+
+Files:
+- index.html: game screens, tutorial overlay, completion overlay, script loading.
+- style.css: original visual styling plus expansion styles.
+- game.js: original city and Glow Rush logic with gate routing.
+- game-expansion.js: added mini-games, tutorials, results, badges and progression.
+- assets/: latest uploaded asset collection.
+
+Controls:
+- City hub: WASD / arrow keys; E to interact.
+- Rooftop Rumble: A/D or arrows; Space/W/Up to jump.
+- Neon Delivery: WASD / arrow keys; touch the package and destination.
+- Dreamwave: click or tap the glowing colour orbs in sequence.
+- Tutorials: click NEXT, then the unique START button.
+- Progress is stored locally in the browser (localStorage).
+
+Validation performed:
+- Both JavaScript files pass Node.js syntax validation.
+- Asset folders were refreshed from the latest uploaded ZIP.
+- A full live-browser end-to-end playthrough has not yet been completed.

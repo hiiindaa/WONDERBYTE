@@ -1,0 +1,64 @@
+NEON MISFITS — STRICT REFINEMENT TEST REPORT
+===========================================
+
+BROWSER TEST ENVIRONMENT
+- Chromium headless, isolated temporary browser profile.
+- Desktop viewport: 1440 × 900.
+- Narrow viewport: 390 × 844.
+- Tests were performed against the project files in this archive.
+
+PASSED — REPORTED ITEMS
+1. Lobby cleanup
+   - Confirmed all eight requested decorative/fake lobby phrases are absent.
+   - Confirmed the blinking online dot/status strip and redundant footer/spotlight copy are removed.
+   - Verified the title, three main actions and current-location label remain visible.
+
+2. Loading screen
+   - Confirmed the branded loading layer appears before the lobby and transitions away after assets and active fonts load.
+   - Confirmed the active fonts are loaded before the loading layer finishes: Rainy Hearts, Kiwi Soda and CHAOS16.
+
+3. Typography and panel sizing
+   - Confirmed Rainy Hearts, Kiwi Soda and CHAOS16 load in Chromium.
+   - Inspected tutorial and locked-gate panels at 1440 × 900; text, character art, hint and action remain within the panel.
+   - Long instructions/dialogue use a readable system sans-serif fallback.
+   - PF Pixelscript Pro remains supplied but is not applied: no license terms for it are included in the project. The existing project font note also says the supplied Rainy Hearts and Kiwi Soda files have no clear license documents. Check their original terms before public/commercial redistribution.
+
+4. City gate interaction
+   - Verified the nearby prompt displays chapter number/name and Available/Locked status.
+   - Verified a locked gate opens the existing character-led dialogue with the required previous chapter named and a close action.
+   - Removed gate-name and LOCKED text drawn as floating canvas labels; chapter details now live in the interaction bubble.
+
+5. The Forgotten Grid / Sudoku
+   - Entered through the character-led tutorial.
+   - Selected all 17 empty cells using canvas pointer events at the scaled 960 × 540 coordinates.
+   - Used all six real number buttons (1–6).
+   - Submitted the completed preserved solution; the completion panel appeared and the Sudoku clue was stored as 5631.
+
+6. Signal Breaker
+   - Launched after Sudoku completion.
+   - Entered 5631 through the keyboard and submitted.
+   - Verified successful completion and the colour clue reward.
+
+7. Fourth-game routing
+   - Verified Glow Rush remains locked before Memory Leak is marked complete.
+   - In the isolated test browser, set the Memory Leak completion flag in memory to simulate its legitimate completion, then interacted with Gate 04.
+   - Gate 04 opened the existing Glow Rush briefing and original Glow Rush game screen; the extra mini-game screen remained hidden. Completing the briefing started the Glow Rush game loop (gameRunning = true).
+   - The fourth gate now maps explicitly to the `glow` chapter instead of passing an undefined chapter key.
+
+8. Responsive/canvas checks
+   - At 390 × 844, the lobby title and all three main buttons remained inside the viewport; no horizontal document overflow was detected.
+   - The extra mini-game canvas remains 960 × 540 (16:9); the desktop rendered arena measured 960 × 540 (ratio 1.7778).
+
+9. Runtime/static checks
+   - `node --check game.js` passed.
+   - `node --check game-expansion.js` passed.
+   - Inline loading-screen JavaScript passed `node --check`.
+   - All checked local HTML/CSS/JS asset references resolved.
+   - No duplicate HTML IDs were found.
+   - No browser runtime/console exceptions were recorded during the successful interaction sequence.
+
+LIMITATIONS / NOT CLAIMED AS TESTED
+- The Memory Leak five-round game was not fully replayed as a separate regression test in this pass; its gameplay logic was not edited. The fourth-gate test used a test-only in-memory completion flag to isolate the launch mapping.
+- Glow Rush was started and its game loop verified, but a full timed Glow Rush run and final city restoration sequence were not played to completion.
+- PF Pixelscript Pro was not enabled because its license was not present for verification.
+- No music or public-release audio/branding work was added.

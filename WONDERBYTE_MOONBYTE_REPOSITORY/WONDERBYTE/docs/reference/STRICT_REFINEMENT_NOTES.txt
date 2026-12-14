@@ -1,0 +1,18 @@
+NEON MISFITS — STRICT REFINEMENT PASS
+
+Changes in this pass:
+- Removed the requested decorative/fake lobby status text and reorganized the title, actions and current-location panel.
+- Added a short branded loading overlay with asset/font-aware progress, subtle animated city lights and a fade into the existing lobby.
+- Reassigned typography to Rainy Hearts for compact UI, Kiwi Soda for occasional playful callouts, Chaos16 for selective display, and readable system fonts for longer copy.
+- Kept PF Pixelscript Pro supplied but inactive because no license terms for it were present in the project; obtain/verify the font license before using it in distributed builds.
+- Added a compact gate proximity speech bubble with chapter name, access status and E-key prompt; removed floating gate name/status canvas labels. Existing character-led tutorials/locked dialogue remain the interaction panels.
+- Corrected gate 4 routing so Glow Rush is explicitly mapped to the fourth chapter and launches the existing Glow Rush game. Added a guard against invalid chapter keys.
+- Reduced typography and padding in tutorial, locked-gate, NPC and completion/result panels.
+
+Preservation:
+- Existing assets and asset paths were retained.
+- Existing city map, movement, characters, Glow Rush mechanics, puzzle mechanics, clue progression and 16:9 canvas dimensions were retained.
+- No music or public-release audio/branding pass was added.
+
+Testing note:
+- See the accompanying test report for exact static/browser verification performed.

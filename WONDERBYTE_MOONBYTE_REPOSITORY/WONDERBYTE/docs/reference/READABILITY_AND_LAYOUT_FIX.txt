@@ -1,0 +1,10 @@
+NULL SIGNAL — READABILITY AND LAYOUT
+
+- Display font is reserved for game and chapter headings.
+- Body copy, dialogue, hints and tutorial explanations use natural sentence case.
+- Labels and buttons are not globally forced to uppercase.
+- Buttons and story panels wrap instead of overflowing.
+- HUD and footer rows wrap on narrow screens.
+- Puzzle and arcade canvases retain a 16:9 ratio and are constrained to the viewport.
+- The original Glow Rush briefing remains a small character-led multi-page popup.
+- Existing character animations and supplied visual assets are retained.

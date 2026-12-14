@@ -1,0 +1,44 @@
+NEON MISFITS — GAMEPLAY UPDATE
+
+This build keeps the expanded NEON MISFITS version and incorporates the latest supplied asset pack.
+
+NEW CHANGES
+1. The four mini-games now unlock in strict order:
+   Glow Rush -> Rooftop Rumble -> Neon Delivery -> Dreamwave.
+   A game is only marked complete after its actual win condition is reached.
+2. Rooftop Rumble, Neon Delivery, and Dreamwave now use the exact same
+   character-led briefing visual language as Glow Rush: dark navy panel,
+   cyan border, magenta title, yellow hint, portrait, progress dots and
+   the 0.38 second briefing exit.
+3. Dreamwave's timer no longer expires immediately. It has a playable
+   five-round colour memory challenge, three mistakes, clickable/touch
+   energy orbs, and a working pause/resume button.
+4. City NPCs use characters other than the selected player character.
+   Approach one and press E to receive a one-use score or energy bonus
+   assigned to a randomly selected unlocked mini-game.
+5. Pack assets have gameplay roles:
+   - Rooftop stars are collectible score bonuses.
+   - Delivery parcels are the pickup objective.
+   - Dreamwave uses canal-water/boardwalk textures and energy-orb art.
+   - City roads, graffiti, critters and experience pickups use the pack art.
+6. Progress data is stored under neonMisfitsProgressV2 so old prototype
+   completion flags cannot bypass the new ordered progression.
+
+CONTROLS
+City Hub: WASD / arrows to move, E to talk or enter a gate.
+Glow Rush: WASD / arrows.
+Rooftop Rumble: A/D or arrows to move, SPACE/W/UP to jump.
+Neon Delivery: WASD / arrows to move; touch parcel then destination.
+Dreamwave: click or tap the four orbs in the displayed sequence.
+All mini-games: PAUSE/RESUME and RETURN TO CITY buttons.
+
+RUN
+Keep index.html, style.css, game.js, game-expansion.js and the assets folder
+together. Open index.html in a modern browser. Do not remove game-expansion.js:
+index.html loads it after game.js.
+
+TEST STATUS
+Both JavaScript files pass Node syntax validation. All newly referenced PNG
+paths were checked against the included asset tree. A live Chromium playthrough
+could not be completed in this environment, so please test the full flow in
+your browser before treating this as a final release.

@@ -1,0 +1,82 @@
+NEON MISFITS: THE NULL SIGNAL
+Sudoku + tutorial repair report
+================================
+
+Project basis
+-------------
+Updated the uploaded NEON_MISFITS_NULL_SIGNAL_UPDATE.zip project in place.
+The game was not rebuilt. Existing game.js, characters, environments, mini-games,
+story content, and asset packs were retained.
+
+Files changed
+-------------
+1. index.html
+   - Added an accessible overlay containing six real Sudoku number buttons and
+     a real Submit grid button inside the existing mini-game arena.
+   - Kept the existing 960x540 canvas and surrounding game shell.
+
+2. game-expansion.js
+   - Connected each number button to the currently selected editable cell.
+   - Connected Submit grid to Sudoku completion validation.
+   - Kept the original sudokuPuzzle and sudokuSolution arrays unchanged.
+   - Validates filled rows, columns, 2x3 boxes, and the exact original solution.
+   - Saves the Sudoku clue as 5631 before completing the chapter.
+   - Maps pointer coordinates against the canvas's live bounding rectangle and
+     intrinsic canvas dimensions, so selection remains correct when scaled.
+   - Fixed tutorial reuse: the briefing previously renamed its CSS classes and
+     then searched only for the original class names, breaking later tutorials.
+   - Changed tutorial CTA and explanatory copy to sentence case.
+
+3. style.css
+   - Added responsive styling and accessible focus/active states for the six
+     number buttons and Submit grid button.
+   - Added clear 2x3 Sudoku box separators.
+   - Removed the arena's physical border from its sizing calculation so the
+     visible canvas remains exactly 16:9.
+
+4. neon-misfits-fonts.css
+   - Improved tutorial body-copy readability with a clean sans-serif font.
+   - Kept the tutorial layout character-left / mission-copy-right.
+   - Kept the mini-game shell viewport-bound rather than allowing it to grow
+     beyond the viewport.
+
+Tests performed
+---------------
+Browser interaction tests (Chromium, in-memory project HTML/CSS/JS):
+- Opened the three-page Sudoku tutorial and used its Next button.
+- Selected all 17 editable Sudoku cells through scaled canvas pointer positions.
+- Used the six number buttons to enter the preserved solution.
+- Clicked Submit grid and confirmed the Sudoku completion lobby appeared.
+- Confirmed the stored clue was exactly 5631.
+- Opened Signal Breaker through the chapter transition and completed it using
+  5631; its completion lobby appeared.
+- Reopened the tutorial for the next chapter, confirming tutorial reuse works.
+- Completed all five Memory Leak rounds with a deterministic test sequence.
+- Unlocked Glow Rush and confirmed its original game screen and briefing opened.
+- Checked the canvas at an 820x600 viewport: measured ratio 1.7778 (16:9) and
+  the mini-game shell matched the 600px viewport height.
+- No browser JavaScript page errors during the successful full progression run.
+
+Static checks:
+- node --check passed for game.js and game-expansion.js.
+- HTML parsing found no duplicate IDs.
+- All 9 local HTML script/image/stylesheet references checked in the root HTML
+  resolved to files in the project.
+- All four custom font files were present.
+
+Testing limits
+--------------
+The Sudoku, Signal Breaker, Memory Leak, tutorial navigation, progression into
+Glow Rush, and responsive canvas geometry were exercised in Chromium. Glow Rush
+was smoke-tested through its existing screen and briefing entry point; a full
+manual play session of its original gameplay was not performed. The local image
+and font assets were path-checked, but not visually inspected in a hosted browser
+session.
+
+Run locally
+-----------
+1. Extract the ZIP archive.
+2. Keep the project folder and its assets directory structure intact.
+3. Open index.html in a modern desktop browser.
+4. Start a new game, open The Forgotten Grid, solve the Sudoku, and submit.
+5. The recovered clue 5631 is then available to Signal Breaker.

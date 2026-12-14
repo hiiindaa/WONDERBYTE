@@ -1,0 +1,62 @@
+WONDERBYTE — GAME SHOWCASE UPDATE
+=================================
+
+Source
+------
+WONDERBYTE_LIVING_NOVA.zip was used as the source project. The existing NEON
+MISFITS / THE NULL SIGNAL game, its progression systems, city exploration,
+character selection, tutorials, mini-games, Archives, settings, audio layer,
+font files, and asset library were retained.
+
+New presentation layer
+----------------------
+- Added a scrollable game-first showcase as the initial experience.
+- The showcase uses the existing Nova rooftop parallax layers and existing
+  game sprites (signal booster, memory crystal, orb, city critter, and
+  character roster art).
+- Added sections for the world, four actual chapters, the 15-character cast,
+  and a final Enter Nova call-to-action.
+- The four mission cards reflect the current source code chapter order:
+  The Forgotten Grid -> Signal Breaker -> Memory Leak -> Glow Rush.
+- Added responsive layouts, restrained motion, reduced-motion support,
+  pixel-art scene composition, staggered mission cards, and clear CTA hierarchy.
+- Added direct navigation from the showcase to the original game lobby and
+  character selection.
+- Added a compact Game showcase return action in the original game lobby.
+
+Preservation
+------------
+- The original lobby, character select, city hub, gates, all mini-games,
+  progression checks, saves, tutorials, completion panels, Archives, settings,
+  and audio scripts remain in place.
+- No gameplay mechanics, level data, save keys, canvas logic, or existing
+  asset paths were intentionally changed.
+- The existing intro story still plays at the existing character-confirmation
+  point for a new game.
+
+Typography
+----------
+- CHAOS16 remains for display headings.
+- Kiwi Soda remains for expressive supporting headings and rewards.
+- Rainy Hearts remains for UI labels and dialogue.
+- PF Pixelscript Pro is used only for numeric markers/counters; it is not used
+  for long alphabetic copy or all-caps labels.
+
+Validation
+----------
+- Node syntax checks passed for game.js, game-expansion.js,
+  wonderbyte-living.js, wonderbyte-audio.js, and moonbyte-footer.js.
+- HTML parsing found no duplicate IDs (74 IDs).
+- All literal local image, script, and stylesheet references in index.html
+  resolve inside the project.
+- Browser interaction testing was attempted with headless Chromium, but the
+  runtime blocked both file:// and localhost navigation with
+  ERR_BLOCKED_BY_ADMINISTRATOR. Therefore the showcase-to-lobby click flow and
+  visual responsive layout are not claimed as browser-verified here.
+
+Run locally
+-----------
+Extract the ZIP and open index.html, preferably through a local static server.
+The new showcase opens first. Use Enter the game to reach the original game
+title lobby. From there Start game and Characters retain their existing flow.
+Use Game showcase in the lobby to return to the presentation.

@@ -1,0 +1,225 @@
+/* WONDERBYTE typography system — final project-wide type pass.
+   Rainy Hearts is the default voice for readable game and website copy.
+   Display fonts are reserved for headings; technical/numeric readouts stay pixel-clear. */
+:root {
+  --nm-font-display: "NM Chaos", "Courier New", monospace;
+  --nm-font-story: "NM Rainy Hearts", cursive;
+  --nm-font-ui: "NM Rainy Hearts", cursive;
+  --nm-font-playful: "NM Kiwi Soda", cursive;
+  --nm-font-reward: "NM PixelScript", "NM Chaos", monospace;
+  --nm-font-decorative: "NM PixelScript", "NM Chaos", monospace;
+  --wb-font-copy: "NM Rainy Hearts", cursive;
+  --wb-font-display: "NM Chaos", "Courier New", monospace;
+  --wb-font-secondary: "NM Kiwi Soda", cursive;
+  --wb-font-numeric: "NM PixelScript", "NM Chaos", monospace;
+}
+
+/* Every normal text surface uses Rainy Hearts: body copy, UI, instructions,
+   dialogue, descriptions, labels, buttons, links, forms, menus and tooltips. */
+html, body, body *,
+body p, body span, body a, body button, body label, body li,
+body small, body strong, body b, body em, body i, body dt, body dd,
+body blockquote, body figcaption, body summary, body legend,
+body th, body td, body output, body input, body textarea, body select,
+body option, body .wb-showcase, body .wb-modal, body .wb-share-dialog,
+body .wb-gate-card, body .wb-archive-card, body .wb-ending-card,
+body .wb-intro-box, body .wb-toast, body .wb-progress-line,
+body .wb-rec, body .wb-reset, body .wb-gate-actions button,
+body .wb-card-body, body .wb-settings-card,
+body .wb-complete-copy, body .wb-complete-next,
+body .wb-share-intro, body .wb-share-role p, body .wb-share-publish,
+body .wb-share-invite-row p, body .wb-world-copy, body .wb-mission-copy,
+body .wb-mission-note, body .wb-team-heading > p,
+body .wb-final-cta > p:not(.wb-eyebrow),
+body .wb-footer-credit, body .mb-credit, body .mb-connect,
+body .mb-tip, body .interaction-copy span,
+body .tutorial-copy p, body .rush-briefing-copy p,
+body .rush-results-message, body .completion-card p,
+body .nm-story-copy, body .nm-final-story,
+body .nm-npc-copy p, body .nm-locked-copy p,
+body .extra-prompt, body .wb-audio,
+body .wb-touch-pad button, body .wb-touch-interact {
+  font-family: var(--wb-font-copy) !important;
+}
+
+/* Display hierarchy: main titles use Chaos16; secondary headings use Kiwi Soda.
+   Explicit !important exceptions are required because the global copy rule above
+   intentionally protects normal text from older stylesheet overrides. */
+h1, h1 *, h2, h2 *,
+.game-brand h1, .character-header h2, .world-title, .game-title,
+.extra-hud strong:not(.numeric), .completion-card h1,
+.nm-loading-mark, .nm-loading-mark *, .wb-showcase-logo, .wb-showcase-logo *, .mb-name, .wb-footer-credit b, .wb-grid-glyph, .wb-final-signal,
+.wb-archive-head h2, .wb-card-body h2, .wb-settings-card h2,
+.wb-prologue-complete h1, .nm-transition-card h2,
+.nm-chapter-hero h1 {
+  font-family: var(--wb-font-display) !important;
+}
+/* The hero's all-caps story stamp is a designed display element, not body copy. */
+.wb-showcase .wb-scene-stamp,
+.wb-showcase .wb-scene-stamp *,
+.wb-world-heading h2, .wb-missions-head h2, .wb-cast-copy h2, .wb-final-cta h2 {
+  font-family: var(--wb-font-display) !important;
+}
+/* Short uppercase labels use the playful display face, never the numeric face. */
+.wb-overline, .wb-eyebrow, .wb-hero-sub,
+.wb-scene-coord, .wb-scene-coord:not(b),
+.wb-section-index, .wb-section-index *, .wb-mission-top, .wb-mission-top *,
+.rush-results-kicker, .tutorial-tag, .rush-briefing-tag {
+  font-family: var(--wb-font-secondary) !important;
+}
+h3, h3 *, h4, h4 *, h5, h5 *, h6, h6 *,
+.wb-mission-copy h3, .wb-team-member h3, .wb-team-credit b,
+.nm-locked-copy h2, .nm-npc-copy h2,
+.wb-share-role h3 {
+  font-family: var(--wb-font-secondary) !important;
+}
+
+/* Pixel typography is intentionally limited to numbers and technical readouts. */
+.hud-value, #evidenceValue, .rush-live-stats strong,
+.rush-results-numbers strong, .rush-results-rank,
+.wb-archive-count, .wb-rec-count, .nm-loading-percent, .card-number,
+.extra-stats strong,
+.sudoku-number-row button, .interaction-key,
+.wb-coord-b b, .wb-share-link-row code,
+code, pre, kbd, samp {
+  font-family: var(--wb-font-numeric) !important;
+}
+
+/* PF Pixelscript is decorative: retain it for small marks, not paragraphs. */
+.wb-team-mark, .nm-loading-percent, .card-number {
+  font-family: var(--wb-font-decorative) !important;
+}
+
+/* Keep number glyphs and technical labels crisp; keep body copy comfortably spaced. */
+body { line-height: 1.4; }
+body p, body li, body .wb-mission-copy > span,
+body .wb-world-copy p, body .wb-share-intro,
+body .wb-team-heading > p, body .wb-complete-copy,
+body .tutorial-copy p, body .rush-briefing-copy p {
+  line-height: 1.5;
+}
+body button, body input, body textarea, body select {
+  font-weight: normal;
+}
+
+/* Competition polish: keep both halves of WONDERBYTE on one exact display face. */
+.wb-showcase-hero h1,
+.wb-showcase-hero h1 span,
+.wb-showcase-logo,
+.wb-showcase-logo span,
+.wb-showcase-footer .wb-showcase-logo,
+.wb-showcase-footer .wb-showcase-logo span {
+  font-family: "NM Chaos", "Courier New", monospace !important;
+  font-weight: normal !important;
+  font-style: normal !important;
+  font-variant: normal !important;
+  text-transform: none !important;
+}
+.wb-showcase-hero h1 span,
+.wb-showcase-logo span { letter-spacing: inherit !important; }
+
+/* Forgotten Grid: bring the digits back into proportion with their 54px cells. */
+#extraGameScreen #extraCanvas { image-rendering: pixelated; }
+
+/* Glow Rush HUD: keep score and timer comfortably inside the frame. */
+.game-hud {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+  gap: clamp(7px, 1.5vw, 15px);
+  padding: clamp(8px, 1.35vw, 16px) clamp(10px, 2vw, 22px);
+  min-width: 0;
+}
+.game-hud > *, .game-hud .hud-item, .game-hud .hud-center { min-width: 0; }
+.game-hud .hud-value {
+  display: block;
+  max-width: 100%;
+  font-size: clamp(16px, 2.15vw, 22px);
+  line-height: 1.12;
+  letter-spacing: .035em;
+  white-space: nowrap;
+  text-shadow: 0 0 8px rgba(87,237,255,.48);
+}
+.game-hud .hud-label {
+  font-size: clamp(8px, .9vw, 10px);
+  line-height: 1.15;
+  letter-spacing: .12em;
+}
+.game-hud .game-title {
+  font-size: clamp(15px, 2.35vw, 24px);
+  line-height: 1.12;
+  letter-spacing: .045em;
+  overflow-wrap: anywhere;
+}
+.game-hud .hud-subtitle {
+  font-size: clamp(7px, .8vw, 9px);
+  line-height: 1.25;
+  letter-spacing: .08em;
+}
+@media (max-width: 520px) {
+  .game-hud { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); }
+  .game-hud .hud-value { font-size: clamp(14px, 4vw, 18px); }
+  .game-hud .game-title { font-size: clamp(13px, 3.6vw, 18px); }
+  .game-hud .hud-label { font-size: 7px; letter-spacing: .08em; }
+}
+
+
+/* WONDERBYTE wordmarks: keep both halves on the existing NM Chaos display face.
+   Do not override heading dimensions, tracking, weight, or inherited proportions. */
+.wb-showcase-hero h1,
+.wb-showcase-hero h1 span,
+.wb-showcase-logo,
+.wb-showcase-logo span,
+.wb-showcase-footer .wb-showcase-logo,
+.wb-showcase-footer .wb-showcase-logo span,
+.game-brand h1,
+.game-brand h1 span {
+  font-family: "NM Chaos", "Courier New", monospace !important;
+}
+.nm-loading-mark span,.wb-showcase-logo span,.wb-showcase-hero h1 span,
+.wb-showcase-footer .wb-showcase-logo span { color: var(--wb-cyan, #57edff); }
+
+/* PixelScript is reserved for numeric/decorative marks; avoid all-caps styling. */
+.wb-team-mark { font-family: "NM PixelScript", "NM Chaos", monospace !important;
+  text-transform: lowercase !important; font-variant: normal !important; letter-spacing: .015em; }
+.hud-value,#evidenceValue,.rush-live-stats strong,.rush-results-numbers strong,
+.rush-results-rank,.wb-archive-count,.wb-rec-count,.nm-loading-percent,.card-number,
+.sudoku-number-row button { font-variant: normal; font-synthesis: none; text-transform: lowercase; }
+
+/* Glow Rush live stats become a second row inside the HUD instead of crossing its border. */
+.game-hud { grid-template-columns: minmax(0,1fr) minmax(0,2fr) minmax(0,1fr); row-gap: 8px; padding-bottom: 10px; }
+.game-hud > .rush-live-stats {
+  position: static; grid-column: 1 / -1; grid-row: 2; left: auto; top: auto; transform: none;
+  width: min(100%,470px); min-width: 0; margin: 0 auto; display: flex; align-items: center;
+  justify-content: center; gap: clamp(5px,1vw,10px); overflow: visible;
+}
+.game-hud > .rush-live-stats span {
+  min-width: 0; display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+  gap: 4px; padding: 6px clamp(7px,1vw,11px); border-radius: 3px;
+  font: 500 clamp(8px,.85vw,10px)/1.2 "NM Rainy Hearts", cursive;
+  letter-spacing: .025em; white-space: nowrap; box-shadow: 0 0 8px rgba(87,237,255,.08);
+}
+.game-hud > .rush-live-stats strong {
+  margin-left: 2px; color: #f2d995;
+  font: 500 clamp(10px,1vw,12px)/1.1 "NM PixelScript", monospace; text-shadow: none;
+}
+.game-hud > .rush-live-stats .rush-key { gap: 5px; }
+.game-hud > .rush-live-stats .rush-key b { display: inline-flex; gap: 3px; margin-left: 1px; }
+.game-hud > .rush-live-stats .rush-key i { width: clamp(8px,.9vw,11px); height: clamp(8px,.9vw,11px); border-width: 1px; }
+.game-hud > .rush-live-stats .rush-key i.now { outline-width: 1px; transform: none; }
+@media (max-width:520px) {
+  .game-hud { grid-template-columns: minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr); row-gap: 7px; }
+  .game-hud > .rush-live-stats { width: 100%; gap: 4px; }
+  .game-hud > .rush-live-stats span { padding: 5px 6px; font-size: 8px; letter-spacing: 0; }
+}
+
+/* Forgotten Grid: smaller, softer digits and quieter number controls. */
+#extraGameScreen .extra-arena { overflow: hidden; }
+#extraGameScreen .sudoku-number-row button {
+  font-family: "NM PixelScript", "NM Chaos", monospace !important;
+  font-size: clamp(12px,1.35vw,16px); font-weight: normal; line-height: 1;
+  text-shadow: none; box-shadow: 0 1px 0 #080d20, 0 0 6px rgba(87,237,255,.18);
+}
+
+/* Keyboard letters use the small-letter form in the decorative PixelScript face. */
+.wb-keycap { text-transform: lowercase !important; }
+/* Code and commands stay in a clear terminal face, never the cursive pixel display font. */
+code, pre, kbd, samp { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace !important; }

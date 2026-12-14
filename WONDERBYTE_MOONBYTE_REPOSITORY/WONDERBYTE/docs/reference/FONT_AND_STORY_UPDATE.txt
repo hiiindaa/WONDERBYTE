@@ -1,0 +1,52 @@
+NEON MISFITS — FONT, STORY AND LEVEL FLOW UPDATE
+================================================
+
+FONT ROLES
+- CHAOS16: display headings, game titles and rank/level announcements.
+- Rainy Hearts: character dialogue and story moments.
+- PF Pixelscript Pro: HUD labels, objectives and compact interface text.
+- Kiwi Soda: reward titles, badges and arcade stamps.
+
+The four supplied font files are in assets/fonts/. The additive font stylesheet
+is neon-misfits-fonts.css and is linked after style.css in index.html.
+
+STORY THREAD
+The Null Signal has split the city's four living frequencies:
+1. Glow Rush recovers lost memory fragments.
+2. Rooftop Rumble reactivates the antenna network.
+3. Neon Delivery follows signal cores through the city.
+4. Dreamwave restores the waterfront frequency and reveals the Null Signal's origin.
+
+LEVEL FLOW
+- Completing Glow Rush opens an arcade results panel and automatically transitions
+  to the Rooftop Rumble briefing after the countdown. NEXT LEVEL can be pressed
+  immediately; RETURN TO CITY and RUN AGAIN remain available.
+- Completing Rooftop Rumble or Neon Delivery shows an arcade results panel, a lore
+  reveal and a timed transition to the next character briefing.
+- Completing Dreamwave triggers the final citywide celebration after the result reveal.
+- The next game does not begin until the player presses its tutorial START button.
+- The city remains walkable using WASD / arrow keys; E interacts with gates and NPCs.
+
+TESTS
+- game.js and game-expansion.js pass Node syntax checks.
+- Font file references resolve inside the project.
+- Live browser end-to-end testing has not been performed in this environment.
+
+FONT LICENSE REMINDER
+The CHAOS16 archive supplied with this project includes its License.txt (SIL Open
+Font License 1.1), retained beside the font. The other three supplied font archives
+did not include a clear license document; check their original terms before public
+or commercial redistribution.
+
+TYPOGRAPHY REFINEMENT
+- PF Pixelscript Pro is now used with natural upper/lowercase glyphs; automatic uppercase styling is disabled for interface text.
+- Display headings retain deliberate uppercase styling; dialogue and labels remain readable in sentence case.
+
+
+FINAL TYPOGRAPHY PASS (latest repair build)
+- Rainy Hearts is now the default for body copy, dialogue, instructions, labels, controls, buttons, menus, website descriptions and share/team copy.
+- Chaos16 is reserved for main display titles and major headings.
+- Kiwi Soda is reserved for secondary headings and selected playful labels.
+- PF Pixelscript Pro is reserved for compact decorative marks and numeric/technical readouts, never long paragraphs.
+- The project-wide override is wonderbyte-typography.css, loaded last in index.html so legacy component rules cannot silently revert ordinary copy to Trebuchet.
+- Font files are local under assets/fonts and use relative @font-face paths. Browser rendering and deployment font loading still require live-browser verification.

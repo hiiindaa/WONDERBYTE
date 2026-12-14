@@ -1,0 +1,96 @@
+NEON MISFITS — COMPLETE EXPERIENCE UPDATE
+========================================
+
+Source and preservation
+-----------------------
+Built on the previously supplied readability/layout-fixed project and retained
+its original city hub, 15-character roster, Glow Rush mechanics, expansion
+mini-games, sound files, font files, and supplied asset packs. The original
+uploaded ZIP remains unchanged as the pre-edit backup.
+
+Implemented
+-----------
+1. Sequential progression and access control
+   - Glow Rush -> Rooftop Rumble -> Neon Delivery -> Dreamwave.
+   - Each entrance checks unlock state before showing its tutorial or starting.
+   - Progress and best scores are saved in localStorage under
+     neonMisfitsProgressV2.
+   - Failed runs do not set completion flags; replaying a completed game is
+     allowed without resetting later unlocks.
+
+2. Chapter completion and story progression
+   - Dedicated completion lobbies for all four games.
+   - Selected character celebration art, final score, mission statistics,
+     chapter reward/badge, story update, Replay and Return to City actions.
+   - Explicit Next Chapter action for the first three chapters.
+   - Dreamwave leads to the final city celebration, not a nonexistent level 5.
+
+3. Locked entrances and character reactions
+   - Portrait-led Rainy Hearts warning dialog for locked gates.
+   - Escalating dialogue, shake reaction, per-gate cooldown and 30-second
+     inactivity reset for the escalation counter.
+   - Closing the warning leaves the player in the city and does not alter save.
+
+4. Story, NPCs and rewards
+   - Four chapter story beats continue the Null Signal / four frequencies plot.
+   - NPC interactions now open character-portrait dialogue panels.
+   - NPC bonuses are explained and stored for an unlocked game, then consumed
+     when that game starts.
+   - Reward star artwork appears with chapter badges.
+
+5. Gameplay interface and assets
+   - Four custom fonts have local @font-face declarations and intentional roles:
+     CHAOS16 for display, PF Pixelscript Pro for compact HUD text, Rainy Hearts
+     for dialogue/tutorial/story copy, and Kiwi Soda for rewards/badges.
+   - The selected character sprite now appears in Rooftop Rumble, Neon Delivery
+     and Dreamwave.
+   - Rooftop Rumble uses a signal-booster asset; Neon Delivery uses parcel art;
+     Dreamwave uses waterfront, orb and memory-crystal assets.
+   - Delivery spawn points avoid walls and keep pickup/drop markers separated;
+     the directional marker points toward the active objective.
+   - Additional mini-games have a visible pause overlay and clearer pause state.
+
+6. Layout and navigation
+   - Added responsive NPC dialogue and reward styling.
+   - Kept mini-games constrained to the viewport, including shorter heights.
+   - Removed stray plain-text editor labels from the HTML body.
+   - Kept the existing original screens and controls rather than replacing them.
+
+Important files modified
+------------------------
+- index.html — removed stray text labels; retained original screen structure.
+- game.js — guarded Glow Rush entry, added portrait-led NPC dialogue and
+  badge reward presentation; retained original Glow Rush mechanics.
+- game-expansion.js — progression robustness, warning cooldown/reset, selected
+  character rendering, chapter-specific art, delivery spawn safety, pause
+  feedback, and completion statistics/rewards.
+- style.css — viewport sizing for additional games and short viewports.
+- neon-misfits-fonts.css — four-font roles, NPC dialogue and reward styling.
+- NEON_MISFITS_POLISH_REPORT.txt — this report.
+
+Validation
+----------
+Passed static checks after the final edits:
+- Node.js syntax checks: game.js and game-expansion.js.
+- HTML parse and duplicate-ID scan: 51 IDs, no duplicates.
+- CSS brace-balance checks: style.css and neon-misfits-fonts.css.
+- Literal local asset path scan: no missing references.
+- All four custom font files exist.
+- Stray visible editor-label scan: passed.
+
+Browser/gameplay QA limitation:
+- Chromium was present but its headless process did not complete startup or
+  render the page within the available runtime timeout. Therefore I did not
+  claim a real browser playthrough, full four-game completion, or responsive
+  visual QA. The gameplay test sequence still needs manual browser verification.
+
+Run locally
+-----------
+1. Extract the ZIP.
+2. Keep index.html, style.css, neon-misfits-fonts.css, game.js,
+   game-expansion.js and the assets folder together.
+3. Open index.html in a modern browser. If local-file restrictions affect
+   assets, serve the extracted folder with a local static HTTP server.
+4. City: WASD / arrow keys; E to interact.
+5. Follow each in-game tutorial for its mini-game controls.
+6. Progress is stored in browser localStorage under neonMisfitsProgressV2.

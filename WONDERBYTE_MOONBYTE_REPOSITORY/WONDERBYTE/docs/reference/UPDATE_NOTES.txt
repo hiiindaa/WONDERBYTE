@@ -1,0 +1,16 @@
+NEON MISFITS — MERGED UPDATE
+
+Your uploaded project was used as the source of truth. Existing screens, HTML IDs,
+character roster, controls, exploration, evidence collection, Glow Rush briefing,
+score/combo/timer/results, and CSS layout were preserved.
+
+Integrated from assets/neon-misfits:
+- Pixel-art highway asphalt and lane textures on the city streets.
+- Graffiti wall texture accents on existing buildings.
+- Wandering holo butterflies, firefly drones, and a neon jellyfish in the city hub.
+- Experience orb and star sprites for Glow Rush collectibles, with the original
+  canvas drawing retained as a fallback while images load or if a file is missing.
+
+No external libraries were added. Keep the assets folder beside index.html,
+style.css, and game.js. Open index.html through a local development server if your
+browser restricts local file behavior.

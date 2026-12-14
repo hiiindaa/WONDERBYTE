@@ -1,0 +1,60 @@
+
+/* WONDERBYTE team share / preview kit */
+.wb-nav-actions{display:flex;align-items:center;gap:10px}
+.wb-share-trigger{padding:11px 15px;border:1px solid rgba(255,88,216,.58);background:rgba(255,88,216,.07);color:#f5eaff;font:17px "NM Kiwi Soda",sans-serif;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.wb-share-trigger:hover{background:rgba(255,88,216,.16);border-color:#ff58d8;transform:translateY(-2px)}
+.wb-share-trigger span{color:var(--s-gold);padding-left:8px}
+.wb-share-dialog{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:22px}
+.wb-share-dialog.is-open{display:flex}
+.wb-share-backdrop{position:absolute;inset:0;background:rgba(3,5,17,.82);backdrop-filter:blur(9px)}
+.wb-share-panel{position:relative;width:min(900px,100%);max-height:min(90vh,900px);overflow:auto;padding:clamp(24px,4vw,44px);border:1px solid #59629b;background:radial-gradient(circle at 90% 0,rgba(167,90,255,.18),transparent 34%),linear-gradient(145deg,#151b39,#090d20 78%);box-shadow:0 24px 100px rgba(0,0,0,.55),0 0 35px rgba(87,237,255,.09)}
+.wb-share-close{position:absolute;right:18px;top:15px;width:38px;height:38px;border:1px solid #4b527e;background:#111832;color:#fff;font:26px/1 "Trebuchet MS",sans-serif;cursor:pointer}
+.wb-share-panel>.wb-eyebrow{margin:0 0 12px}
+.wb-share-panel h2{font:clamp(36px,5vw,58px)/1.02 "NM Chaos",sans-serif;color:#fff;margin:0 0 14px;text-shadow:3px 3px 0 #322268}
+.wb-share-panel h2 em{font-style:normal;color:var(--s-cyan)}
+.wb-share-intro{max-width:620px;font:16px/1.7 "Trebuchet MS",Arial,sans-serif;color:#b7c1df;margin:0 0 25px}
+.wb-share-link-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:15px;background:#0a1025;border:1px solid #343d69;margin-bottom:18px}
+.wb-share-link-label{grid-column:1/-1;font:13px "NM Rainy Hearts",sans-serif;color:var(--s-cyan);letter-spacing:.08em}
+.wb-share-link-row code{min-width:0;overflow-wrap:anywhere;color:#e9e8ff;font:13px "Trebuchet MS",Arial,sans-serif}
+.wb-share-action{border:1px solid #59629b;background:#171f40;color:#fff;padding:10px 13px;font:16px "NM Kiwi Soda",sans-serif;cursor:pointer}
+.wb-share-action:hover{border-color:var(--s-cyan);background:#1b2850}
+.wb-share-roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.wb-share-role{padding:18px 16px;background:linear-gradient(150deg,rgba(28,36,73,.9),rgba(12,17,39,.9));border:1px solid #343d69;display:flex;flex-direction:column;align-items:flex-start;min-height:205px}
+.wb-share-role-icon{color:var(--s-gold);font-size:22px}
+.wb-share-role h3{font:23px "NM Kiwi Soda",sans-serif;color:#fff;margin:9px 0 7px}
+.wb-share-role p{font:14px/1.55 "Trebuchet MS",Arial,sans-serif;color:#aeb9d8;margin:0 0 16px;flex:1}
+.wb-share-role .wb-share-action{margin-top:auto}
+.wb-share-bottom{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:20px}
+.wb-share-primary{padding:13px 18px;border:1px solid var(--s-cyan);background:linear-gradient(120deg,rgba(87,237,255,.17),rgba(167,90,255,.2));color:#fff;font:19px "NM Kiwi Soda",sans-serif;cursor:pointer}
+.wb-share-primary span{color:var(--s-gold);padding-left:10px}
+.wb-share-download{color:#f3d7ff;border-bottom:1px dashed var(--s-pink);padding-bottom:4px;font:15px "NM Rainy Hearts",sans-serif}
+.wb-share-status{font:14px/1.55 "NM Rainy Hearts",sans-serif;color:#94a4cc;margin:18px 0 0}
+.wb-share-panel button:focus-visible,.wb-share-panel a:focus-visible,.wb-share-trigger:focus-visible{outline:2px solid var(--s-gold);outline-offset:3px}
+@media(max-width:680px){.wb-nav-actions{gap:6px}.wb-share-trigger{padding:9px 10px;font-size:15px}.wb-share-roles{grid-template-columns:1fr}.wb-share-role{min-height:0}.wb-share-link-row{grid-template-columns:1fr}.wb-share-link-row .wb-share-action{justify-self:start}.wb-share-dialog{padding:10px}.wb-share-panel{max-height:94vh;padding:24px 18px}}
+@media(prefers-reduced-motion:reduce){.wb-share-trigger{transition:none}}
+
+body.wb-share-lock{overflow:hidden}
+
+/* Explicit publish-first state: no fake local-file sharing. */
+.wb-share-action:disabled,.wb-share-primary:disabled{opacity:.42;cursor:not-allowed;filter:saturate(.45)}
+.wb-share-publish{display:grid;gap:10px;margin:18px 0;padding:18px 20px;background:rgba(87,237,255,.055);border:1px solid rgba(87,237,255,.35);color:#b9c7e8;font:14px/1.6 "Trebuchet MS",Arial,sans-serif}
+.wb-share-publish strong{color:#ffe58a;font:21px "NM Kiwi Soda",sans-serif}
+.wb-share-publish code{color:#fff;font:12px "Trebuchet MS",Arial,sans-serif}
+.wb-share-publish-button{display:inline-flex;align-items:center;justify-content:center;width:fit-content;max-width:100%;padding:12px 16px;background:#57edff;color:#10142a;text-decoration:none;border:2px solid #b6f8ff;font:18px "NM Kiwi Soda",sans-serif}
+.wb-share-guide{width:fit-content;color:#ffb8e9;text-decoration:underline;text-underline-offset:4px;font:15px "NM Rainy Hearts",sans-serif}
+.wb-share-publish[hidden]{display:none}
+
+.wb-share-invite-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 18px;margin:0 0 16px;background:rgba(167,90,255,.07);border:1px solid rgba(167,90,255,.32)}
+.wb-share-invite-row strong{display:block;color:#fff;font:21px "NM Kiwi Soda",sans-serif}
+.wb-share-invite-row p{margin:5px 0 0;color:#aeb9d8;font:14px/1.5 "Trebuchet MS",Arial,sans-serif}
+@media(max-width:600px){.wb-share-invite-row{align-items:stretch;flex-direction:column}}
+
+/* Vercel-first publishing instructions inside the share panel. */
+.wb-vercel-steps{margin:2px 0 4px;padding-left:22px;color:#b9c7e8;font:14px/1.65 "Trebuchet MS",Arial,sans-serif}
+.wb-vercel-steps li{padding:3px 0 3px 3px}
+.wb-vercel-steps code,.wb-vercel-cli code{color:#fff;background:rgba(5,10,28,.7);padding:2px 5px;border:1px solid rgba(87,237,255,.2);overflow-wrap:anywhere}
+.wb-vercel-cli{display:grid;gap:7px;padding:12px 14px;background:rgba(167,90,255,.07);border:1px solid rgba(167,90,255,.28);color:#b9c7e8;font:13px/1.5 "Trebuchet MS",Arial,sans-serif}
+.wb-vercel-cli>span{color:#fff;font-weight:bold}
+.wb-vercel-cli>code{width:fit-content;font-size:14px}
+.wb-vercel-cli small{font:12px/1.5 "Trebuchet MS",Arial,sans-serif;color:#aeb9d8}
+@media(max-width:600px){.wb-vercel-steps{font-size:13px}}

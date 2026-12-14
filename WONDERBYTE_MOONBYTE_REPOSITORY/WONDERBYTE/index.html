@@ -1,0 +1,449 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WONDERBYTE — A pixel adventure in Nova</title>
+<link rel="icon" type="image/svg+xml" href="assets/brand/wonderbyte-favicon.svg"/>
+<link rel="alternate icon" href="assets/brand/wonderbyte-favicon.svg"/>
+<meta name="theme-color" content="#090b1c"/>
+<meta name="description" content="Enter Nova: a living pixel-art city, four strange frequencies, and a signal that seems to know you already."/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="WONDERBYTE — A pixel adventure in Nova"/>
+<meta property="og:description" content="Four strange frequencies. A city full of secrets. Enter Nova and follow the signal."/>
+<meta property="og:image" content="assets/backgrounds/neon_rooftops/layer_1_sky.png"/>
+<link href="style.css" rel="stylesheet"/>
+<link href="neon-misfits-fonts.css" rel="stylesheet"/>
+<link href="wonderbyte.css" rel="stylesheet"/>
+<link href="wonderbyte-showcase.css" rel="stylesheet"/>
+<link href="wonderbyte-share.css" rel="stylesheet"/>
+<link href="wonderbyte-typography.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="nm-loading-screen" id="nmLoadingScreen" role="status" aria-live="polite" aria-label="Loading WONDERBYTE">
+  <div class="nm-loading-city" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="nm-loading-content">
+    <div class="nm-loading-mark">WONDER<span>BYTE</span></div>
+    <p class="nm-loading-kicker">THE NULL SIGNAL · OPENING PROLOGUE</p>
+    <p class="nm-loading-message">Reconnecting to Nova...</p>
+    <div class="nm-loading-track" role="progressbar" aria-label="Loading game" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="nmLoadingFill"></span></div>
+    <p class="nm-loading-percent" id="nmLoadingPercent">0%</p>
+  </div>
+</div>
+
+<!-- WONDERBYTE GAME SHOWCASE: a world-first presentation layer before the original game lobby -->
+<main class="wb-showcase" id="showcaseScreen">
+  <header class="wb-showcase-nav">
+    <a class="wb-showcase-logo" href="#wbTop" aria-label="WonderByte home">WONDER<span>BYTE</span><small>THE NULL SIGNAL · PROLOGUE ONE</small></a>
+    <nav aria-label="Showcase navigation">
+      <a href="#wbWorld">The world</a><a href="#wbChapters">Missions</a><a href="#wbGuide">Field guide</a><a href="#wbCast">The misfits</a><a href="#wbTeam">MoonByte</a>
+    </nav>
+    <div class="wb-nav-actions">
+      <button class="wb-share-trigger" id="wbShareOpen" type="button" aria-haspopup="dialog" aria-controls="wbShareDialog">Share the build <span>↗</span></button>
+      <button class="wb-nav-play" id="showcaseEnterTop" type="button">Enter Nova <span>↗</span></button>
+    </div>
+  </header>
+
+  <section class="wb-showcase-hero" id="wbTop">
+    <div class="wb-hero-copy">
+      <div class="wb-overline"><i></i> An interactive pixel adventure <span>·</span> Nova City</div>
+      <p class="wb-hero-pretitle">Somewhere, a city is trying to remember.</p>
+      <h1>WONDER<span>BYTE</span></h1>
+      <p class="wb-hero-sub">THE NULL SIGNAL · OPENING PROLOGUE</p>
+      <p class="wb-hero-description">Four strange frequencies. A city full of secrets. And a signal that seems to know you already.</p>
+      <div class="wb-hero-actions">
+        <button class="wb-enter-button" id="showcaseEnter" type="button"><span class="wb-enter-icon">▶</span> Enter the game <b>↗</b></button>
+        <a class="wb-discover-link" href="#wbWorld">Discover Nova <span>↓</span></a>
+      </div>
+      <div class="wb-hero-meta"><span><b class="wb-live-dot"></b> A world waiting to be explored</span><span>WASD / ARROWS <i>·</i> E TO INTERACT</span></div>
+    </div>
+    <div class="wb-hero-scene" aria-label="Pixel-art skyline of Nova City">
+      <div class="wb-sky-stars" aria-hidden="true"></div>
+      <img class="wb-scene-layer wb-scene-sky" src="assets/backgrounds/neon_rooftops/layer_1_sky.png" alt=""/>
+      <img class="wb-scene-layer wb-scene-mountains" src="assets/backgrounds/neon_rooftops/layer_2_mountains.png" alt=""/>
+      <img class="wb-scene-layer wb-scene-hills" src="assets/backgrounds/neon_rooftops/layer_3_hills.png" alt=""/>
+      <img class="wb-scene-layer wb-scene-forest" src="assets/backgrounds/neon_rooftops/layer_4_forest.png" alt=""/>
+      <img class="wb-scene-layer wb-scene-front" src="assets/backgrounds/neon_rooftops/layer_5_foreground.png" alt=""/>
+      <div class="wb-scene-vignette"></div>
+      <div class="wb-scene-coord wb-coord-a">NOVA / DISTRICT 01</div>
+      <div class="wb-scene-coord wb-coord-b">SIGNAL DETECTED <b>∅ ∅ ∅</b></div>
+      <div class="wb-scene-stamp">A CITY<br><em>REMEMBERS</em></div>
+    </div>
+    <a class="wb-scroll-cue" href="#wbWorld"><span></span> Scroll to explore</a>
+  </section>
+
+  <section class="wb-world-section" id="wbWorld">
+    <div class="wb-section-index">01 <span>/ THE WORLD</span></div>
+    <div class="wb-world-layout">
+      <div class="wb-world-heading">
+        <p class="wb-eyebrow">WELCOME TO NOVA</p>
+        <h2>Not just a city.<br><em>A living signal.</em></h2>
+      </div>
+      <div class="wb-world-copy">
+        <p>Nova used to run on small, ordinary connections: lights that blinked on time, signs that pointed home, neighbours who knew your name.</p>
+        <p>Then the Null Signal arrived. Now the city is rearranging its memories—and the clues are scattered across its streets.</p>
+        <button type="button" class="wb-text-action" id="showcaseExploreCity">Walk into the city <span>→</span></button>
+      </div>
+    </div>
+    <div class="wb-world-art">
+      <div class="wb-world-art-label"><span>FIELD RECORD / 001</span><b>THE ROOFTOPS AT DUSK</b></div>
+      <div class="wb-world-orbit orbit-one"></div><div class="wb-world-orbit orbit-two"></div>
+      <img src="assets/neon-misfits/sprites/data_credits_and_keys/signal_booster_with_two_antennas.png" alt="A small signal booster device" class="wb-world-object wb-object-signal"/>
+      <img src="assets/neon-misfits/sprites/cyber_critters/glowing_collar_dog.png" alt="A glowing-collar city companion" class="wb-world-object wb-object-critter"/>
+      <div class="wb-world-art-note">The lights are not random.<br><span>They are trying to tell you something.</span></div>
+    </div>
+  </section>
+
+  <section class="wb-missions-section" id="wbChapters">
+    <div class="wb-section-index">02 <span>/ THE SIGNAL TRAIL</span></div>
+    <div class="wb-missions-head"><div><p class="wb-eyebrow">FOUR CHAPTERS · ONE MYSTERY</p><h2>Follow the <em>frequencies.</em></h2></div><p>Every challenge restores one piece of Nova. Solve them in order and watch the city change around you.</p></div>
+    <div class="wb-mission-track">
+      <article class="wb-mission wb-mission-one">
+        <div class="wb-mission-top"><span>CHAPTER 01</span><span>01 / 04</span></div>
+        <div class="wb-mission-art wb-art-grid"><div class="wb-grid-glyph">▦</div><i></i><i></i><i></i></div>
+        <div class="wb-mission-copy"><p>THE FIRST FRAGMENT</p><h3>The Forgotten Grid</h3><span>Restore the missing pattern. Find the code hidden in the city's old relay map.</span></div>
+        <div class="wb-mission-foot"><span>LOGIC / DISCOVERY</span><b>↗</b></div>
+      </article>
+      <article class="wb-mission wb-mission-two">
+        <div class="wb-mission-top"><span>CHAPTER 02</span><span>02 / 04</span></div>
+        <div class="wb-mission-art wb-art-signal"><img src="assets/neon-misfits/sprites/data_credits_and_keys/signal_booster_with_two_antennas.png" alt="Signal booster"/></div>
+        <div class="wb-mission-copy"><p>THE TRANSMISSION</p><h3>Signal Breaker</h3><span>Decode the transmitter's message and reconnect the first broken frequency.</span></div>
+        <div class="wb-mission-foot"><span>CIPHER / TIMING</span><b>↗</b></div>
+      </article>
+      <article class="wb-mission wb-mission-three">
+        <div class="wb-mission-top"><span>CHAPTER 03</span><span>03 / 04</span></div>
+        <div class="wb-mission-art wb-art-memory"><img src="assets/neon-misfits/sprites/data_credits_and_keys/memory_crystal_in_a_cradle.png" alt="Memory crystal"/></div>
+        <div class="wb-mission-copy"><p>THE COLOUR MEMORY</p><h3>Memory Leak</h3><span>Watch the sequence, hold the colours in your head, and play them back.</span></div>
+        <div class="wb-mission-foot"><span>MEMORY / RHYTHM</span><b>↗</b></div>
+      </article>
+      <article class="wb-mission wb-mission-four">
+        <div class="wb-mission-top"><span>CHAPTER 04</span><span>04 / 04</span></div>
+        <div class="wb-mission-art wb-art-rush"><img src="assets/neon-misfits/sprites/ammo_upgrades_and_loot/skill_point_orb_with_a_star.png" alt="Glowing star orb"/></div>
+        <div class="wb-mission-copy"><p>THE FINAL FREQUENCY</p><h3>Glow Rush</h3><span>Gather the drifting fragments and steady the signal before time runs out.</span></div>
+        <div class="wb-mission-foot"><span>ARCADE / REFLEX</span><b>↗</b></div>
+      </article>
+    </div>
+    <div class="wb-mission-note"><span class="wb-note-mark">✳</span><p><b>One step at a time.</b> Each chapter unlocks after the previous one is completed. Your progress stays with you.</p></div>
+  </section>
+
+  <section class="wb-field-guide" id="wbGuide">
+    <div class="wb-section-index">03 <span>/ YOUR FIELD GUIDE</span></div>
+    <div class="wb-guide-heading">
+      <div><p class="wb-eyebrow">BEFORE YOU FOLLOW THE SIGNAL</p><h2>Know the <em>way through.</em></h2></div>
+      <p>No trailer needed. This is your briefing: how to move through Nova, what each frequency asks of you, and where the story leads.</p>
+    </div>
+    <div class="wb-guide-layout">
+      <article class="wb-guide-panel wb-guide-controls">
+        <div class="wb-guide-panel-top"><span>QUICK START / 001</span><b>PLAYER INPUT</b></div>
+        <h3>Find your feet.</h3>
+        <div class="wb-control-row"><span class="wb-keycap">W</span><span class="wb-keycap">A</span><span class="wb-keycap">S</span><span class="wb-keycap">D</span><p>Move around Nova.</p></div>
+        <div class="wb-control-row"><span class="wb-keycap">↑</span><span class="wb-keycap">←</span><span class="wb-keycap">↓</span><span class="wb-keycap">→</span><p>Arrow keys work too.</p></div>
+        <div class="wb-control-row"><span class="wb-keycap wb-key-wide">E</span><p>Talk to residents and interact with gates.</p></div>
+        <div class="wb-guide-tip"><span>✳</span> Read each character-led briefing before a chapter. It contains the rules and the hints you need.</div>
+      </article>
+      <article class="wb-guide-panel wb-guide-route">
+        <div class="wb-guide-panel-top"><span>THE ROUTE / 002</span><b>FOUR FREQUENCIES</b></div>
+        <h3>One signal. Four fragments.</h3>
+        <ol class="wb-guide-steps">
+          <li><span>01</span><div><b>The Forgotten Grid</b><small>Logic · Restore a damaged 1–6 grid.</small></div><i>▦</i></li>
+          <li><span>02</span><div><b>Signal Breaker</b><small>Deduction · Put the relay plates in order.</small></div><i>⌁</i></li>
+          <li><span>03</span><div><b>Memory Leak</b><small>Memory · Repeat the growing colour sequence.</small></div><i>◉</i></li>
+          <li><span>04</span><div><b>Glow Rush</b><small>Arcade · Gather the drifting fragments.</small></div><i>✦</i></li>
+        </ol>
+      </article>
+    </div>
+    <div class="wb-guide-finale">
+      <div class="wb-guide-finale-mark" aria-hidden="true">∅</div>
+      <div><p class="wb-eyebrow">AND WHEN THE LAST FREQUENCY HOLDS…</p><h3>Don't leave at the finish line.</h3><p>Stay for the final transmission. The four fragments are more than four challenges — together, they reveal why the Null Signal has been calling, and what may lie beyond Nova.</p></div>
+      <span class="wb-guide-stamp">END OF<br>PROLOGUE ONE</span>
+    </div>
+  </section>
+
+  <section class="wb-cast-section" id="wbCast">
+    <div class="wb-section-index">04 <span>/ THE MISFITS</span></div>
+    <div class="wb-cast-layout">
+      <div class="wb-cast-copy"><p class="wb-eyebrow">YOU WON'T BE ALONE</p><h2>Pick your<br><em>kind of strange.</em></h2><p>Fifteen costumed locals are ready to step into Nova. Choose who you want to be, meet the residents, and let the city react to your journey.</p><button type="button" class="wb-text-action" id="showcaseCharacters">Meet the characters <span>→</span></button></div>
+      <div class="wb-cast-stage">
+        <div class="wb-cast-sun"></div>
+        <img class="wb-cast-character wb-cast-left" src="assets/characters/halloween_partygoers/girl_in_a_fairy_costume_with_light_up_wings.png" alt="Fairy Girl character"/>
+        <img class="wb-cast-character wb-cast-center" src="assets/characters/halloween_partygoers/boy_in_a_dinosaur_costume_with_a_hood.png" alt="Dinosaur Boy character"/>
+        <img class="wb-cast-character wb-cast-right" src="assets/characters/halloween_partygoers/party_dj_in_a_skull_mask_with_headphones.png" alt="Skull DJ character"/>
+        <div class="wb-cast-caption"><span>15 RESIDENTS</span><b>ONE CITY. MANY STORIES.</b></div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="wb-team-section" id="wbTeam">
+    <div class="wb-section-index">05 <span>/ THE PEOPLE BEHIND THE SIGNAL</span></div>
+    <div class="wb-team-heading"><div><p class="wb-eyebrow">A SMALL TEAM, A STRANGE LITTLE WORLD</p><h2>Made by <em>MoonByte.</em></h2></div><p>WONDERBYTE is a three-person Game Jam project made with curiosity, experimentation and a shared love of playful worlds.</p></div>
+    <div class="wb-team-grid">
+      <article class="wb-team-member"><span class="wb-team-mark">01</span><h3>Hinda</h3><p>MoonByte · Team member</p><div class="wb-team-links"><a href="https://www.instagram.com/hinda_blg/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://discord.com/users/1309526140607791250" target="_blank" rel="noopener noreferrer">Personal Discord profile ↗</a></div></article>
+      <article class="wb-team-member"><span class="wb-team-mark">02</span><h3>Farah</h3><p>MoonByte · Team member</p><div class="wb-team-links"><a href="https://www.instagram.com/farah_beghdad/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></div></article>
+      <article class="wb-team-member"><span class="wb-team-mark">03</span><h3>Bella</h3><p>MoonByte · Team member</p><div class="wb-team-links"><a href="https://www.instagram.com/bella_maklin/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></div></article>
+    </div>
+    <p class="wb-team-credit">Presented for <b>InfoBrain · Game Jam</b></p>
+  </section>
+
+  <section class="wb-final-cta">
+    <div class="wb-final-signal">∅</div>
+    <p class="wb-eyebrow">THE SIGNAL IS WAITING</p>
+    <h2>Nova remembers<br><em>you.</em></h2>
+    <p>Choose your character. Find the first gate. Follow the signal home.</p>
+    <button type="button" class="wb-enter-button" id="showcaseEnterBottom"><span class="wb-enter-icon">▶</span> Enter Nova <b>↗</b></button>
+  </section>
+  <footer class="wb-showcase-footer"><div class="wb-showcase-logo">WONDER<span>BYTE</span><small>THE NULL SIGNAL · OPENING PROLOGUE</small></div><div class="wb-footer-credit">A game by <b>MoonByte</b><span>Organized by InfoBrain · Game Jam</span></div><a href="#wbTop">Back to the signal ↑</a></footer>
+
+  <section class="wb-share-dialog" id="wbShareDialog" role="dialog" aria-modal="true" aria-labelledby="wbShareTitle" aria-hidden="true">
+    <div class="wb-share-backdrop" data-share-close></div>
+    <div class="wb-share-panel">
+      <button class="wb-share-close" type="button" data-share-close aria-label="Close sharing panel">×</button>
+      <p class="wb-eyebrow">PUBLIC BUILD / SHARE WITH YOUR GROUP</p>
+      <h2 id="wbShareTitle">Bring someone<br><em>into Nova.</em></h2>
+      <p class="wb-share-intro">Publish WONDERBYTE with Vercel, then share the live HTTPS address with your Game Jam group. This panel automatically picks up the URL of the deployed site.</p>
+      <div class="wb-share-link-row">
+        <span class="wb-share-link-label">PUBLIC BUILD LINK</span>
+        <code id="wbShareUrl">Not published yet — this is a local preview.</code>
+        <button type="button" class="wb-share-action" id="wbCopyLink" disabled>Copy link</button>
+      </div>
+      <div class="wb-share-invite-row">
+        <div><strong>Send it to your event group.</strong><p>Once the build is public, copy one simple invitation for your teammates and anyone who wants to play.</p></div>
+        <button type="button" class="wb-share-action" id="wbCopyInvite" disabled>Copy group invite</button>
+      </div>
+      <div class="wb-share-publish" id="wbSharePublish">
+        <strong>First, put this build online with Vercel.</strong>
+        <ol class="wb-vercel-steps">
+          <li>Extract this ZIP and keep the complete <code>WONDERBYTE</code> folder together.</li>
+          <li>Push that folder to a GitHub repository, then import the repository in Vercel. Set the Root Directory to <code>WONDERBYTE</code> if it is inside a parent folder.</li>
+          <li>Choose <code>Other</code> as the framework preset. Leave Build Command, Install Command and Output Directory empty, then deploy.</li>
+        </ol>
+        <a class="wb-share-publish-button" id="wbDeployNow" href="https://vercel.com/new" target="_blank" rel="noopener noreferrer">Deploy on Vercel ↗</a>
+        <div class="wb-vercel-cli"><span>Prefer the terminal?</span><code>npx vercel</code><small>Run this inside the <b>WONDERBYTE</b> folder. After checking the preview, publish with <code>npx vercel --prod</code>.</small></div>
+        <a class="wb-share-guide" href="DEPLOYMENT.md" target="_blank" rel="noopener noreferrer">Open the Vercel deployment guide</a>
+      </div>
+      <div class="wb-share-bottom">
+        <button type="button" class="wb-share-primary" id="wbNativeShare" disabled>Share showcase <span>↗</span></button>
+        
+      </div>
+      <p class="wb-share-status" id="wbShareStatus" role="status" aria-live="polite">Publish the folder first. Sharing activates automatically when this page is opened from its public HTTPS address.</p>
+    </div>
+  </section>
+</main>
+
+<main class="lobby" id="lobby">
+<div class="world">
+<img alt="" id="layer1" src="assets/backgrounds/neon_rooftops/layer_1_sky.png"/>
+<img alt="" id="layer2" src="assets/backgrounds/neon_rooftops/layer_2_mountains.png"/>
+<img alt="" id="layer3" src="assets/backgrounds/neon_rooftops/layer_3_hills.png"/>
+<img alt="" id="layer4" src="assets/backgrounds/neon_rooftops/layer_4_forest.png"/>
+<img alt="" id="layer5" src="assets/backgrounds/neon_rooftops/layer_5_foreground.png"/>
+</div>
+<div class="world-overlay"></div>
+<div class="scanlines"></div>
+<div class="game-brand">
+<p class="brand-small">The Null Signal · Opening Prologue</p>
+<h1>WONDER<span>BYTE</span></h1>
+
+</div>
+<div class="game-menu">
+<button class="menu-button main-button" id="playButton">
+<span class="button-symbol">▶</span>
+                Start game
+                <span class="button-arrow">→</span>
+</button>
+<button class="menu-button" id="charactersButton">
+<span class="button-symbol">✦</span>
+                Characters
+                <span class="button-arrow">→</span>
+</button>
+<button class="menu-button" id="switchButton">
+<span class="button-symbol">⌘</span>
+                Change district
+                <span class="button-arrow">→</span>
+</button>
+<button class="menu-button wb-lobby-showcase-return" id="returnShowcaseButton" type="button"><span class="button-symbol">✦</span> Game showcase <span class="button-arrow">↗</span></button>
+<div class="location-status">
+                Current location
+                <strong id="locationName">Rooftops</strong>
+</div>
+</div>
+<footer class="mb-footer" aria-label="Credits">
+<p class="mb-sign">Made with <svg class="mb-heart" viewBox="0 0 9 8" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z" fill="currentColor"/><path d="M1 1h2v1H1z" fill="#fff" opacity=".55"/></svg> by <b class="mb-name">MoonByte</b></p>
+<p class="mb-credit"><span>Organized by InfoBrain</span><span>Event: Game Jam</span></p>
+<div class="mb-connect"><span class="mb-connect-label">Connect with MoonByte</span><span class="mb-links" id="mbLinks"></span></div>
+</footer>
+
+</main>
+<!-- Character selection -->
+<main class="character-screen" id="characterScreen">
+<header class="character-header">
+<p class="brand-small">Who walks into Nova?</p>
+<h2>Character select</h2>
+</header>
+<section class="character-content">
+<div class="character-preview">
+<p class="preview-label">Current character</p>
+<img alt="Selected character" id="previewImage" src=""/>
+<h3 id="previewName">Dinosaur Boy</h3>
+<div class="wb-persona" id="wbPersona" aria-live="polite"><p class="wb-persona-desc" id="wbPersonaDesc"></p><p class="wb-persona-detail" id="wbPersonaDetail"></p></div>
+<p id="previewNumber">Character 01 / 15</p>
+</div>
+<div class="character-roster" id="rosterGrid"></div>
+</section>
+<div class="character-actions">
+<button class="menu-button" id="backButton">← Back</button>
+<button class="menu-button main-button" id="confirmButton">
+                Confirm character →
+            </button>
+</div>
+</main>
+<main class="world-screen" id="worldScreen">
+<header class="world-hud">
+<div>
+<span class="hud-label">District</span>
+<strong id="districtName">Downtown</strong>
+</div>
+<div class="world-hud-center">
+<span class="world-title">The Null Signal · Prologue</span>
+<span class="hud-subtitle" id="storyStage">Something is wrong with Nova.</span>
+</div>
+<div class="world-progress">
+<span class="hud-label">Signal traces</span>
+<strong id="evidenceValue">0 / 4</strong>
+</div>
+</header>
+<section class="world-objective">
+<span class="objective-icon">✦</span>
+<div>
+<strong id="objectiveTitle">A strange signal</strong>
+<p id="objectiveText">Something is interrupting Nova’s lights. Start at the glowing gate.</p>
+</div>
+</section>
+<section class="world-game-area">
+<canvas height="540" id="worldCanvas" width="960">
+                Your browser does not support canvas.
+            </canvas>
+<div class="world-interaction" id="interactionHint" aria-live="polite">
+<span class="interaction-key">E</span>
+<span class="interaction-copy"><strong id="interactionChapter">Explore the city</strong><span id="interactionText">Approach a gate to interact</span></span>
+</div>
+</section>
+<footer class="world-footer">
+<span class="wb-keyboard-hint">Move: WASD / arrow keys</span>
+<span class="wb-keyboard-hint">Interact: E</span>
+<div class="wb-touch-controls" aria-label="Touch movement controls">
+  <div class="wb-touch-pad">
+    <button type="button" data-wb-hold="arrowup" aria-label="Move up">▲</button>
+    <button type="button" data-wb-hold="arrowleft" aria-label="Move left">◀</button>
+    <button type="button" data-wb-hold="arrowdown" aria-label="Move down">▼</button>
+    <button type="button" data-wb-hold="arrowright" aria-label="Move right">▶</button>
+  </div>
+  <button type="button" class="wb-touch-interact" id="worldTouchInteract">Interact · E</button>
+</div>
+<button class="game-pause-button" id="worldMenuButton">Main menu</button>
+</footer>
+</main>
+<main class="game-screen" id="gameScreen">
+<header class="game-hud">
+<div class="hud-item">
+<span class="hud-label">Score</span>
+<span class="hud-value" id="scoreValue">00000</span>
+</div>
+<div class="hud-center">
+<span class="game-title">GLOW RUSH</span>
+<span class="hud-subtitle">Gather the fragments in order</span>
+</div>
+<div class="hud-item">
+<span class="hud-label">Time</span>
+<span class="hud-value" id="timerValue">60</span>
+</div>
+</header>
+<section class="game-arena">
+<canvas height="540" id="gameCanvas" width="960">
+                Your browser does not support canvas.
+            </canvas>
+</section>
+<footer class="game-footer">
+<span class="wb-keyboard-hint">WASD / arrow keys to move</span>
+<div class="wb-touch-controls wb-touch-rush" aria-label="Glow Rush touch movement controls">
+  <div class="wb-touch-pad">
+    <button type="button" data-wb-hold="arrowup" aria-label="Move up">▲</button>
+    <button type="button" data-wb-hold="arrowleft" aria-label="Move left">◀</button>
+    <button type="button" data-wb-hold="arrowdown" aria-label="Move down">▼</button>
+    <button type="button" data-wb-hold="arrowright" aria-label="Move right">▶</button>
+  </div>
+</div>
+<div class="game-footer-actions">
+<button class="game-pause-button" id="pauseButton">Pause</button>
+<button class="game-pause-button" hidden="" id="returnWorldButton">
+                    Return to street
+                </button>
+<button class="game-pause-button" hidden="" id="retryButton">
+                    Try again
+                </button>
+</div>
+</footer>
+</main>
+<script src="wonderbyte-audio.js"></script>
+<script src="moonbyte-footer.js"></script>
+<script src="game.js"></script>
+<!-- ADDITIONAL MINI-GAME SCREEN: shared modular arcade shell -->
+<main class="extra-game-screen" id="extraGameScreen" style="display:none">
+<header class="extra-hud"><div><small id="extraGameLabel">WONDERBYTE</small><strong id="extraGameTitle">The Forgotten Grid</strong></div><div class="extra-stats" id="extraStats"></div><button class="game-pause-button" id="extraPause">Pause</button></header>
+<section class="extra-arena"><canvas aria-label="Mini-game play area" height="540" id="extraCanvas" width="960"></canvas><div class="sudoku-controls" id="sudokuControls" hidden aria-label="Sudoku number controls"><div class="sudoku-number-row" role="group" aria-label="Choose a number"><button type="button" data-sudoku-number="1" aria-label="Enter 1">1</button><button type="button" data-sudoku-number="2" aria-label="Enter 2">2</button><button type="button" data-sudoku-number="3" aria-label="Enter 3">3</button><button type="button" data-sudoku-number="4" aria-label="Enter 4">4</button><button type="button" data-sudoku-number="5" aria-label="Enter 5">5</button><button type="button" data-sudoku-number="6" aria-label="Enter 6">6</button></div><button type="button" class="sudoku-clear" data-sudoku-number="0" aria-label="Clear selected cell">Clear cell</button><button type="button" class="sudoku-submit" id="sudokuSubmit">Submit grid</button></div><div class="extra-prompt" id="extraPrompt"></div></section>
+<footer class="extra-footer"><span id="extraControls">Wasd / arrows · space to jump</span><button class="game-pause-button" id="extraHub">Return to city</button></footer>
+</main>
+<div aria-label="Mission briefing" aria-modal="true" class="tutorial-overlay" hidden="" id="tutorialOverlay" role="dialog">
+<article class="tutorial-card"><div class="tutorial-brand">WONDERBYTE <span>· Field notes</span></div><div class="tutorial-character"><img alt="Your selected character" id="tutorialPortrait"/><span id="tutorialCharacterName"></span></div><div class="tutorial-copy"><small id="tutorialTag"></small><h2 id="tutorialTitle"></h2><p id="tutorialText"></p><div class="tutorial-hint" id="tutorialHint"></div><div class="tutorial-bottom"><div class="tutorial-dots" id="tutorialDots"></div><button class="tutorial-next" id="tutorialNext">Next <span>▶</span></button></div></div></article>
+</div>
+<div class="completion-overlay" hidden="" id="completionOverlay"></div>
+<script src="game-expansion.js"></script>
+<script src="wonderbyte-living.js"></script>
+<script src="wonderbyte-share.js"></script>
+<script>
+(() => {
+  const screen = document.getElementById('nmLoadingScreen');
+  const fill = document.getElementById('nmLoadingFill');
+  const percent = document.getElementById('nmLoadingPercent');
+  const bar = screen?.querySelector('[role="progressbar"]');
+  if (!screen || !fill || !percent) return;
+  const started = performance.now();
+  const images = Array.from(document.images);
+  const canvasAssets = Array.isArray(window.WBAssetImages) ? window.WBAssetImages : [];
+  const preloadAssets = [...images, ...canvasAssets];
+  let assetsReady = false;
+  const imageReady = Promise.all(preloadAssets.map(image => image.decode ? image.decode().catch(() => {}) : Promise.resolve()));
+  const fontsReady = document.fonts
+    ? Promise.all(['NM Rainy Hearts', 'NM Kiwi Soda', 'NM Chaos', 'NM PixelScript'].map(font => document.fonts.load(`16px \"${font}\"`)))
+    : Promise.resolve();
+  Promise.all([imageReady, fontsReady]).then(() => { assetsReady = true; });
+  let displayed = 0;
+  let failedOpen = false;
+  const failSafe = window.setTimeout(() => { failedOpen = true; }, 12000);
+  const tick = now => {
+    const elapsed = now - started;
+    const loadedImages = preloadAssets.filter(image => image.complete).length;
+    const assetRatio = preloadAssets.length ? loadedImages / preloadAssets.length : 1;
+    const target = assetsReady ? 100 : failedOpen ? 100 : Math.min(92, 8 + assetRatio * 78 + Math.min(6, elapsed / 220));
+    displayed = Math.min(target, displayed + Math.max(.45, (target - displayed) * .12));
+    const value = Math.round(displayed);
+    fill.style.width = `${value}%`;
+    percent.textContent = `${value}%`;
+    bar?.setAttribute('aria-valuenow', String(value));
+    if ((assetsReady || failedOpen) && elapsed >= 750 && value >= 99) {
+      fill.style.width = '100%'; percent.textContent = '100%'; bar?.setAttribute('aria-valuenow', '100');
+      window.clearTimeout(failSafe);
+      if (failedOpen && !assetsReady) { percent.textContent = 'Ready with fallbacks'; bar?.setAttribute('aria-label', 'Loading finished with fallback assets'); }
+      screen.classList.add('is-finishing');
+      window.setTimeout(() => screen.remove(), 520);
+      return;
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

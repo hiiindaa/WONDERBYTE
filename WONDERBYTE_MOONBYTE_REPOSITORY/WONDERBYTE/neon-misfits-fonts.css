@@ -1,0 +1,336 @@
+
+@font-face {
+  font-family: "NM Chaos";
+  src: url("./assets/fonts/CHAOS16.otf") format("opentype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "NM Rainy Hearts";
+  src: url("./assets/fonts/RainyHearts.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "NM PixelScript";
+  src: url("./assets/fonts/PFPixelscriptPro.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "NM Kiwi Soda";
+  src: url("./assets/fonts/KiwiSoda.ttf") format("truetype");
+  font-display: swap;
+}
+
+/* NEON MISFITS — readable type system and responsive fit pass */
+:root {
+  --nm-font-display: "NM Chaos", "Courier New", monospace;
+  --nm-font-story: "NM Rainy Hearts", cursive;
+  --nm-font-ui: "NM Rainy Hearts", cursive;
+  --nm-font-playful: "NM Kiwi Soda", cursive;
+  --nm-font-reward: "NM PixelScript", "NM Chaos", monospace;
+  /* PF Pixelscript Pro is supplied, but its redistribution/use license is not included. */
+  --nm-font-decorative: "NM PixelScript", "NM Chaos", monospace;
+}
+
+/* Rainy Hearts is the default expressive copy font; final hierarchy is applied by wonderbyte-typography.css. */
+body { font-family: var(--nm-font-story), cursive; }
+.game-brand h1, .character-header h2, .world-title, .game-title,
+.extra-hud strong, .completion-card h1, .completion-card h2,
+.nm-transition-card h2, .rush-results-rank {
+  font-family: var(--nm-font-display), monospace;
+  text-transform: none !important;
+  letter-spacing: .025em;
+}
+.brand-small, .hud-label, .hud-value, .hud-subtitle,
+.world-footer, .game-footer, .game-pause-button, .menu-button,
+.rush-results-kicker, .tutorial-tag, .tutorial-next,
+.rush-briefing-tag, .rush-briefing-next, .extra-controls,
+.extra-stats, .nm-transition-card small, .nm-auto-count {
+  font-family: var(--nm-font-ui), "Trebuchet MS", sans-serif;
+  text-transform: none !important;
+  letter-spacing: .01em;
+}
+.rush-briefing-copy p, .rush-results-message, .completion-card p,
+.tutorial-copy p, .nm-transition-card p, .nm-story-copy,
+.world-objective p, .extra-prompt {
+  font-family: var(--nm-font-story), "Trebuchet MS", sans-serif;
+  text-transform: none !important;
+  line-height: 1.5;
+}
+.rush-results-stamp, .earned-badge, .nm-badge-title,
+.badge-row, .nm-reward, .nm-chapter-reward strong, .nm-glow-reward strong {
+  font-family: var(--nm-font-playful), "Trebuchet MS", sans-serif;
+  text-transform: none !important;
+  letter-spacing: .01em;
+}
+button, .menu-button, .game-pause-button, .tutorial-next,
+.rush-briefing-next, .nm-transition-card button, .nm-result-actions button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+  max-width: 100%;
+  text-transform: none !important;
+}
+
+/* Never let an overlay or its content exceed the visible screen. */
+.tutorial-overlay, .rush-briefing-overlay, .completion-overlay,
+.nm-story-transition {
+  padding: clamp(8px, 2.5vw, 22px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  align-items: center;
+}
+.tutorial-card, .rush-briefing-card, .completion-card,
+.nm-transition-card {
+  box-sizing: border-box;
+  width: min(760px, 94vw);
+  max-width: 100%;
+  max-height: min(90dvh, 820px);
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overflow-wrap: anywhere;
+}
+.tutorial-card, .rush-briefing-card {
+  grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
+}
+.tutorial-copy, .rush-briefing-copy, .completion-card,
+.nm-transition-card { min-width: 0; }
+.tutorial-copy p, .rush-briefing-copy p { min-height: 0; }
+.completion-card { width: min(720px, 94vw); }
+.completion-card h1 { overflow-wrap: anywhere; }
+.badge-row { gap: 8px; }
+.earned-badge { max-width: 100%; overflow-wrap: anywhere; }
+.nm-result-actions { display: flex; flex-wrap: wrap; align-items: stretch; }
+.nm-result-actions button { flex: 1 1 145px; min-width: 0; margin: 0; }
+.nm-transition-card button { margin: 5px; }
+
+/* HUDs wrap instead of forcing their labels outside the screen. */
+.world-hud, .game-hud, .extra-hud, .world-footer, .extra-footer,
+.game-footer, .character-actions {
+  flex-wrap: wrap;
+  min-width: 0;
+  gap: 10px;
+}
+.world-hud > *, .game-hud > *, .extra-hud > *,
+.world-footer > *, .extra-footer > *, .game-footer > * {
+  min-width: 0;
+}
+.world-title, .hud-subtitle, .world-objective,
+.world-interaction, .extra-prompt {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.extra-game-screen {
+  min-height: 100dvh;
+  height: auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.extra-hud, .extra-footer { flex-wrap: wrap; }
+.extra-stats { flex-wrap: wrap; justify-content: center; }
+.extra-prompt { width: max-content; max-width: calc(100% - 20px); }
+
+/* Briefings and results become a single readable column on narrow screens. */
+@media (max-width: 640px) {
+  .tutorial-card, .rush-briefing-card {
+    width: min(560px, 96vw);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    max-height: 94dvh;
+  }
+  .tutorial-character, .rush-briefing-character-wrap {
+    min-height: 0;
+    max-height: 150px;
+    padding: 4px;
+  }
+  .tutorial-character img, .rush-briefing-character {
+    width: auto;
+    max-width: 100%;
+    height: 125px;
+  }
+  .tutorial-bottom, .rush-briefing-bottom {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .completion-card, .nm-transition-card { padding: 20px 16px; }
+  .nm-result-actions { flex-direction: column; }
+  .nm-result-actions button { flex: 1 1 auto; width: 100%; }
+  .world-footer, .game-footer, .extra-footer { justify-content: center; text-align: center; }
+}
+@media (max-height: 560px) and (min-width: 641px) {
+  .tutorial-card, .rush-briefing-card { max-height: 94dvh; overflow-y: auto; }
+  .tutorial-character img, .rush-briefing-character { height: 120px; }
+}
+
+
+/* NEON MISFITS — chapter lobbies, character warnings and final readability pass */
+*, *::before, *::after { box-sizing: border-box; }
+.nm-locked-warning {
+  position: fixed; inset: 0; z-index: 1200; display: grid; place-items: center;
+  padding: clamp(12px, 3vw, 28px); background: rgba(5, 7, 24, .86);
+  backdrop-filter: blur(7px); overflow-y: auto;
+}
+.nm-locked-card {
+  width: min(680px, 96vw); display: grid; grid-template-columns: minmax(110px, .62fr) minmax(0, 1.38fr);
+  gap: clamp(14px, 3vw, 28px); align-items: center; padding: clamp(18px, 3vw, 30px);
+  color: #f5f1ff; background: linear-gradient(135deg, #171936, #25133e);
+  border: 2px solid #ff58d8; border-radius: 18px;
+  box-shadow: 0 0 0 5px rgba(87,237,255,.12), 0 0 42px rgba(255,88,216,.28);
+}
+.nm-locked-portrait { min-width: 0; min-height: 150px; display: grid; place-items: center; }
+.nm-locked-portrait img { max-width: 100%; max-height: 210px; object-fit: contain; filter: drop-shadow(0 0 15px rgba(87,237,255,.4)); }
+.nm-locked-copy { min-width: 0; }
+.nm-locked-copy small, .nm-chapter-hero small, .nm-reward-label {
+  font-family: var(--nm-font-ui); color: #57edff; letter-spacing: .04em;
+}
+.nm-locked-copy h2 { margin: 8px 0; color: #ffe58a; font: 1.45rem/1.2 var(--nm-font-playful); }
+.nm-locked-copy p, .nm-chapter-lore, .nm-completion-story {
+  font: 1rem/1.5 var(--nm-font-story); color: #f6eaff;
+}
+.nm-locked-copy button, .nm-chapter-actions button {
+  border: 1px solid #57edff; border-radius: 9px; padding: 11px 15px; color: #10142c;
+  background: #57edff; font: 1rem/1.25 var(--nm-font-ui); cursor: pointer;
+  white-space: normal; overflow-wrap: anywhere; max-width: 100%;
+}
+.nm-locked-shake { animation: nmComicShake .42s ease-in-out 2; }
+@keyframes nmComicShake { 0%,100%{transform:rotate(0)} 20%{transform:rotate(-1.5deg) translateX(-5px)} 60%{transform:rotate(1.5deg) translateX(5px)} }
+.nm-chapter-lobby { z-index: 1100; }
+.nm-chapter-card {
+  width: min(900px, 95vw); padding: clamp(18px, 3vw, 34px);
+  background: radial-gradient(circle at 15% 12%, rgba(87,237,255,.2), transparent 34%),
+              radial-gradient(circle at 90% 88%, rgba(255,88,216,.2), transparent 32%), #11152f;
+  border: 2px solid #57edff; box-shadow: 0 0 44px rgba(87,237,255,.2);
+}
+.nm-chapter-hero { display: grid; grid-template-columns: minmax(110px, .55fr) minmax(0, 1.45fr); gap: 22px; align-items: center; text-align: left; }
+.nm-chapter-hero img { width: 100%; max-height: 220px; object-fit: contain; animation: nmCelebrate 1.8s ease-in-out infinite; filter: drop-shadow(0 0 16px rgba(255,88,216,.35)); }
+@keyframes nmCelebrate { 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-8px) rotate(2deg)} }
+.nm-chapter-hero h1 { margin: 8px 0; color: #ffe88c; font: clamp(1.5rem, 4vw, 2.8rem)/1.08 var(--nm-font-display); }
+.nm-chapter-hero p { font: 1rem/1.5 var(--nm-font-story); }
+.nm-chapter-stats { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin: 18px 0; }
+.nm-chapter-stats > div, .nm-chapter-reward { min-width: 0; padding: 14px; border: 1px solid rgba(87,237,255,.45); border-radius: 12px; background: rgba(87,237,255,.07); }
+.nm-chapter-stats small { display:block; color:#57edff; font: .85rem var(--nm-font-ui); }
+.nm-chapter-stats strong { display:block; margin-top:6px; color:#fff; overflow-wrap:anywhere; font: 1rem/1.35 var(--nm-font-ui); }
+.nm-chapter-reward { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; }
+.nm-chapter-reward strong { color:#ffe58a; font: 1.05rem var(--nm-font-playful); overflow-wrap:anywhere; }
+.nm-chapter-lore { margin: 18px 0; padding: 14px 16px; border-left: 3px solid #ff58d8; background: rgba(255,88,216,.08); }
+.nm-chapter-actions { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+.nm-chapter-actions button { flex: 1 1 170px; }
+.nm-chapter-actions .nm-next-level { background:#ff58d8; border-color:#ff58d8; color:#180f2d; }
+.nm-transition-card p { font-family: var(--nm-font-story); }
+.nm-chapter-card, .nm-locked-card { min-width: 0; }
+@media (max-width: 620px) {
+  .nm-locked-card, .nm-chapter-hero { grid-template-columns: minmax(0,1fr); text-align:center; }
+  .nm-locked-portrait { min-height: 0; }
+  .nm-locked-portrait img { max-height: 135px; }
+  .nm-chapter-hero img { max-height: 145px; }
+  .nm-chapter-stats { grid-template-columns: minmax(0,1fr); }
+  .nm-chapter-actions { flex-direction:column; }
+  .nm-chapter-actions button { width:100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nm-chapter-hero img, .nm-locked-shake { animation: none !important; }
+}
+
+.nm-glow-hero { display:grid; grid-template-columns:minmax(100px,.45fr) minmax(0,1.55fr); gap:16px; align-items:center; }
+.nm-glow-hero img { width:100%; max-height:150px; object-fit:contain; animation:nmCelebrate 1.8s ease-in-out infinite; }
+.nm-completion-story { padding:12px 14px; border-left:3px solid #ff58d8; background:rgba(255,88,216,.08); }
+.nm-completion-lobby .rush-results-card { width:min(850px,95vw); }
+.nm-completion-lobby .rush-results-stamp { font-family:var(--nm-font-reward); }
+@media(max-width:600px) { .nm-glow-hero { grid-template-columns:minmax(0,1fr); text-align:center; } .nm-glow-hero img { max-height:110px; } }
+
+.nm-final-celebration { text-align:center; }
+.nm-final-celebration > img { display:block; max-width:min(180px,55vw); max-height:190px; object-fit:contain; margin:0 auto 12px; animation:nmCelebrate 1.8s ease-in-out infinite; }
+.nm-final-story { font:1rem/1.5 var(--nm-font-story); }
+
+.character-preview h3, .card-name { text-transform: none !important; }
+
+
+/* Gameplay completion: character-led NPC dialogue and compact in-game hierarchy. */
+.nm-npc-dialogue {
+  position: fixed; inset: 0; z-index: 1250; display: grid;
+  grid-template-columns: minmax(105px, .55fr) minmax(0, 1.45fr);
+  align-items: center; gap: clamp(14px, 3vw, 26px);
+  width: min(680px, calc(100vw - 28px)); height: fit-content;
+  max-height: min(88dvh, 650px); overflow: auto; margin: auto;
+  padding: clamp(18px, 3vw, 30px); color: #f6eaff;
+  background: radial-gradient(circle at 15% 20%, rgba(87,237,255,.18), transparent 35%), #151632;
+  border: 2px solid #57edff; border-radius: 18px;
+  box-shadow: 0 0 0 100vmax rgba(4,6,22,.78), 0 0 42px rgba(87,237,255,.24);
+}
+.nm-npc-dialogue > img { width: 100%; max-height: 220px; object-fit: contain; filter: drop-shadow(0 0 16px rgba(255,88,216,.3)); }
+.nm-npc-copy { min-width: 0; }
+.nm-npc-copy small { color: #57edff; font: .9rem var(--nm-font-ui); }
+.nm-npc-copy h2 { margin: 8px 0 12px; color: #ffe58a; font: clamp(1.25rem, 2.5vw, 1.7rem)/1.2 var(--nm-font-playful); }
+.nm-npc-copy p { margin: 10px 0; font: 1rem/1.5 var(--nm-font-story); }
+.nm-npc-copy .nm-npc-reward { padding: 10px 12px; border-left: 3px solid #ff58d8; background: rgba(255,88,216,.08); font: .9rem/1.4 var(--nm-font-ui); }
+.nm-npc-copy button { margin-top: 10px; padding: 11px 15px; max-width: 100%; border: 1px solid #57edff; border-radius: 8px; background: #57edff; color: #10142c; font: 1rem/1.25 var(--nm-font-ui); cursor: pointer; white-space: normal; overflow-wrap: anywhere; }
+.extra-hud small, .extra-stats, .extra-controls, .extra-footer { font-family: var(--nm-font-ui), monospace; }
+.extra-prompt { font-family: var(--nm-font-story), sans-serif; font-size: clamp(13px, 1.5vw, 17px); line-height: 1.4; }
+.rush-results-memory, .rush-memory { font-family: var(--nm-font-story), sans-serif; font-size: 1.05rem; line-height: 1.45; }
+#rushLiveStats { font-family: var(--nm-font-ui), monospace; }
+@media (max-width: 600px) {
+  .nm-npc-dialogue { grid-template-columns: minmax(0,1fr); text-align: center; }
+  .nm-npc-dialogue > img { max-height: 125px; }
+  .nm-npc-copy button { width: 100%; }
+}
+@media (max-height: 560px) {
+  .nm-npc-dialogue { max-height: 94dvh; }
+  .nm-npc-dialogue > img { max-height: 120px; }
+}
+
+.nm-reward-icon { width: 42px; height: 42px; object-fit: contain; flex: 0 0 auto; filter: drop-shadow(0 0 8px rgba(255,232,140,.45)); }
+.nm-glow-reward { display:flex; align-items:center; justify-content:center; gap:12px; margin:14px auto; padding:12px 16px; width:fit-content; max-width:100%; border:1px solid rgba(255,232,140,.55); border-radius:12px; background:rgba(255,232,140,.08); text-align:left; }
+.nm-glow-reward img { width:46px; height:46px; object-fit:contain; }
+.nm-glow-reward small { display:block; color:#57edff; font: .85rem var(--nm-font-ui); }
+.nm-glow-reward strong { display:block; color:#ffe88c; font:1.2rem var(--nm-font-reward); }
+
+/* Keep the mini-game shell viewport-bound; the playfield itself remains a true 16:9 canvas. */
+.extra-game-screen { height: 100dvh !important; min-height: 0 !important; overflow: hidden !important; }
+
+
+/* NEON MISFITS — refined font roles and proportional interface sizing */
+:root { --nm-accent-yellow: #ffe58a; }
+.game-brand .brand-small, .menu-button, .game-pause-button, .hud-label,
+.hud-value, .extra-hud small, .extra-footer, .extra-stats,
+.rush-briefing-tag, .rush-briefing-next, .tutorial-copy small,
+.tutorial-next, .nm-locked-copy small, .nm-chapter-hero small,
+.nm-reward-label, .nm-transition-card small {
+  font-family: var(--nm-font-ui), "Trebuchet MS", sans-serif;
+  text-transform: none !important;
+  letter-spacing: .025em;
+}
+.rush-briefing-copy p, .tutorial-copy p, .nm-locked-copy p,
+.nm-chapter-hero p, .nm-chapter-lore, .nm-completion-story,
+.nm-npc-copy p, .nm-transition-card p, .rush-results-message,
+.rush-memory, .extra-prompt {
+  font-family: var(--nm-font-story), "Trebuchet MS", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-transform: none !important;
+}
+.rush-briefing-copy h2, .tutorial-copy h2, .nm-chapter-hero h1,
+.nm-transition-card h2, .rush-results-rank, .rush-results-card h2,
+.extra-hud strong, .game-brand h1 {
+  font-family: var(--nm-font-display), "Courier New", monospace;
+  text-transform: none !important;
+}
+.nm-locked-copy h2, .nm-npc-copy h2 { font-family: var(--nm-font-playful), "Trebuchet MS", sans-serif; }
+.rush-briefing-tag, .tutorial-copy small { font-size: .78rem; }
+.rush-briefing-copy h2, .tutorial-copy h2 { font-size: clamp(1.2rem, 2.5vw, 1.75rem); line-height: 1.2; }
+.rush-briefing-copy p, .tutorial-copy p { font-size: clamp(.95rem, 1.35vw, 1.05rem); line-height: 1.55; }
+.rush-briefing-hint, .tutorial-hint { font: .9rem/1.45 var(--nm-font-story); padding: 10px 12px; color: #ffe58a; }
+.rush-briefing-next, .tutorial-next { font-size: .9rem; min-height: 42px; padding: 10px 15px; }
+.nm-locked-copy p, .nm-chapter-hero p, .nm-chapter-lore, .nm-completion-story, .nm-npc-copy p { font-size: 1rem; }
+.nm-locked-copy button, .nm-chapter-actions button, .nm-transition-card button, .nm-npc-copy button { font-size: .9rem; }
+.nm-chapter-stats small, .nm-reward-label, .nm-npc-copy small { font-size: .78rem; }
+.nm-chapter-stats strong { font-size: .95rem; }
+.nm-chapter-reward strong, .nm-glow-reward strong { font-size: 1rem; }
+.rush-results-stamp { font-family: var(--nm-font-playful); font-size: .9rem; letter-spacing: .04em; }
+.rush-results-rank { font-size: clamp(3.5rem, 8vw, 5.5rem); }
+.rush-results-card h2 { font-size: clamp(1.2rem, 2.5vw, 1.7rem); }
+.rush-results-message, .rush-memory { font-size: .95rem; }
+.rush-results-numbers small { font-family: var(--nm-font-ui); font-size: .72rem; }
+.rush-results-numbers strong { font-family: var(--nm-font-display); font-size: clamp(1.1rem, 2vw, 1.45rem); color: #ffe58a; }
+.extra-hud strong { font-size: clamp(1.1rem, 2.5vw, 1.65rem); }
+.extra-prompt { font-size: .9rem; padding: 8px 12px; }
+#extraCanvas { font-synthesis: none; }

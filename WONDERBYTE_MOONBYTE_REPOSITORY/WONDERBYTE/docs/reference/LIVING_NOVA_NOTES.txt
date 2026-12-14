@@ -1,0 +1,6 @@
+WONDERBYTE - Living Nova layer
+NEW: wonderbyte-living.js (all new systems) + a block appended to wonderbyte.css
+PATCHED (small hooks only): game.js, game-expansion.js (save schema + Archives hook), wonderbyte-audio.js (mute, 'ping'; floating volume widget replaced by Settings), index.html
+SAVE: one store (neonMisfitsProgressV2) now has a validated "living" block (echoes, secrets, talk, wand, react). Settings use wonderbyteSettingsV1; audio uses wonderbyteAudioV1. Reset progress only removes the first.
+PROVISIONAL TEXT: character previews (PERSONA table) describe only what each costume shows; replace when personalities are final.
+KNOWN: Enter does not submit the Forgotten Grid (existing behaviour, not listed in Controls). Audio output, touch and other browsers were not tested.
