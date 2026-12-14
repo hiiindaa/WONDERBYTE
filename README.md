@@ -25,7 +25,7 @@ WONDERBYTE brings together arcade inspired gameplay, expressive visuals, and an 
 
 ## Team
 
-**MOONBYTE** — Game development, creative direction, and project collaboration.
+**MOONBYTE**
 
 ## Acknowledgements
 
