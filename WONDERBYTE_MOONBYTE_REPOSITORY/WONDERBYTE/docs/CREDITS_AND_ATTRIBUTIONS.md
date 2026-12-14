@@ -42,11 +42,6 @@ The CHAOS16 licence file is located at `assets/fonts/CHAOS16-License.txt`; its a
 
 No root `LICENSE` file has been added because the team has not established a project-wide licence for MoonByte's code and original materials.
 
-Before publishing, MOONBYTE should decide whether the repository is intended to be:
-
-- **Source-available with all rights reserved:** state that clearly in a project notice, while respecting third-party licences; or
-- **Open source:** choose a licence only after confirming the team's ownership and ensuring the selected terms are compatible with all included materials.
-
-A project licence cannot grant rights to third-party assets that MoonByte does not own. Do not apply MIT or another permissive licence to the entire repository by default.
+Do not apply MIT or another permissive licence to the entire repository by default.
 
 **Current status:** the CHAOS16 licence is documented in the archive. The other image/font sources and licences above remain unverified. This repository preparation does not claim that all assets are cleared for public redistribution.
