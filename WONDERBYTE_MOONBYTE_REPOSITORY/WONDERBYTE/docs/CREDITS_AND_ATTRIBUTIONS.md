@@ -49,14 +49,4 @@ Before publishing, MOONBYTE should decide whether the repository is intended to 
 
 A project licence cannot grant rights to third-party assets that MoonByte does not own. Do not apply MIT or another permissive licence to the entire repository by default.
 
-## Required checks before public redistribution
-
-1. Locate the original Nasha asset pack download pages and preserve their licence/attribution documents.
-2. Match the included background and sprite files to the exact packs and confirm whether redistribution inside a game repository is allowed.
-3. Identify the source and licence for all 15 character portraits.
-4. Obtain the Rainy Hearts, Kiwi Soda and PF Pixelscript Pro font licences, including web embedding and redistribution terms.
-5. Confirm the favicon's author and source.
-6. Decide and document the licence for MoonByte-created code and original materials.
-7. Review the competition's rules for third-party asset disclosure and source-code publication.
-
 **Current status:** the CHAOS16 licence is documented in the archive. The other image/font sources and licences above remain unverified. This repository preparation does not claim that all assets are cleared for public redistribution.
