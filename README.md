@@ -8,7 +8,9 @@ Created by **MOONBYTE** as a project in game development, experimentation, and c
 
 ## Play the Game
 
-The game is available through its hosted web version.
+**[▶ Play WONDERBYTE](https://wonderbyte-chi.vercel.app/)**
+
+Jump into the arcade and explore the world of WONDERBYTE!
 
 ## About the Project
 
