@@ -16,9 +16,7 @@ The game code, interface integration, story presentation and project-specific im
 |---|---|---|---|
 | Neon rooftop / downtown parallax backgrounds | `assets/backgrounds/neon_rooftops/`, `assets/backgrounds/neon_downtown/` | Existing project audit notes identify **Nasha's Parallax Worlds — Free Neon Downtown Rooftops** as the source/reference context. | **Needs verification.** The original download page, exact author credit wording and licence copy are not bundled. Confirm that the files in both folders are covered by that source and follow its terms. |
 | Neon Misfits sprite collection | `assets/neon-misfits/` | Existing project notes refer to Nasha asset packs/categories including Neon Halloween, Glow Loot Pickups, Tiles & Walls, and Street Critters & Tiles. The archive contains a large set of sprite PNGs. | **Needs verification.** The exact pack names, creator attribution, source URLs, licence versions and redistribution permissions are not established by the supplied archive. |
-| Character portraits (15 PNGs) | `assets/characters/halloween_partygoers/` | 
-
-Nasha — Neon City: Free Neon Halloween | Covered by the licence included in the original pack. Personal and commercial project use and modification permitted. Standalone asset redistribution prohibited. Credit appreciated, not required.
+| Character portraits (15 PNGs) | `assets/characters/halloween_partygoers/` | Nasha — Neon City: Free Neon Halloween | Covered by the licence included in the original pack. Personal and commercial project use and modification permitted. Standalone asset redistribution prohibited. Credit appreciated, not required.
 | WONDERBYTE favicon | `assets/brand/wonderbyte-favicon.svg` | Included in the project; separate creator/source information is absent. | **Needs verification.** Confirm whether it was created by MoonByte or derived from another source, and document any applicable licence. |
 
 The project archive contains 15 character portrait PNGs and a substantial `assets/neon-misfits/` sprite collection. The file names and folder structure identify their use, but do not establish authorship or licensing.
