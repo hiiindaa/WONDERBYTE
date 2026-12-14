@@ -27,7 +27,7 @@ The project archive contains 15 character portrait PNGs and a substantial `asset
 |---|---|---|---|
 | `assets/fonts/CHAOS16.otf` | `NM Chaos` | The bundled `CHAOS16-FONTLOG.txt` identifies Roman Reznichenko. `CHAOS16-License.txt` contains the SIL Open Font License 1.1 and copyright notice. | **Licence text present.** Keep the copyright notice and OFL text with redistributed copies. Observe the OFL Reserved Font Name conditions. |
 | `assets/fonts/RainyHearts.ttf` | `NM Rainy Hearts` | No licence or source metadata was found in the archive. | **Needs verification** before public redistribution or commercial use. |
-| `assets/fonts/KiwiSoda.ttf` | `NM Kiwi Soda` | No licence or source metadata was found in the archive. | **Needs verification** before public redistribution or commercial use. |
+| `assets/fonts/KiwiSoda.ttf` | `NM Kiwi Soda` | jeti — DaFont | Creative Commons Attribution 4.0 International (CC BY 4.0). Personal and commercial use permitted. Attribution required. |
 | `assets/fonts/PFPixelscriptPro.ttf` | `NM PixelScript` | No licence or source metadata was found in the archive. | **Needs verification** before public redistribution or commercial use. |
 
 The CHAOS16 licence file is located at `assets/fonts/CHAOS16-License.txt`; its accompanying font log is `assets/fonts/CHAOS16-FONTLOG.txt`. Do not remove either file when distributing the font.
